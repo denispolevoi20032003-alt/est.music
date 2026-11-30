@@ -2561,7 +2561,7 @@ B.forEach(function(e,i){T[i]=setTimeout(function(){mv(e,i)},i*600)})})();
 /* v108/109: доводка до списка */
 (function(){var L=document.getElementById('list'),tm=0,touching=false,last=window.scrollY||0,dir=1,busy=0,ty=0,td=0,from=0,lu=0,ai=0;
 function anim(t,d){var y0=window.scrollY||0,dist=t-y0;if(Math.abs(dist)<2){busy=0;return}var dur=Math.max(300,Math.min(480,250+Math.abs(dist)*.55)),t0=0,id=++ai;busy=1;if(d>0){window.snapHold=Date.now()+dur+90;window.attopRefresh&&attopRefresh()}function st(n){if(id!==ai)return;if(!t0)t0=n-16;var p=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-p,3);window.scrollTo(0,y0+dist*e);if(p<1)requestAnimationFrame(st);else{busy=0;window.attopRefresh&&attopRefresh()}}requestAnimationFrame(st)}function blk(t){return Date.now()-lu<1500&&from>t+2}
-function tgt(){return Math.max(0,Math.round(L.getBoundingClientRect().top+(window.scrollY||0)-54))}
+function tgt(){return Math.max(0,Math.round(L.getBoundingClientRect().top+(window.scrollY||0)-54-(parseFloat(getComputedStyle(document.documentElement).paddingTop)||0)))}
 function active(){return document.body.classList.contains('nolive')&&!document.body.classList.contains('pgs')}
 function arBusy(){return document.body.classList.contains('aro')||Date.now()-(window._arCl||0)<1200}
 function go(d){var y=window.scrollY||0,t=tgt();if(arBusy()||!active()||t<40||y<=2||y>=t-2)return;if(d>0?from>8:(from<t-14||from>t+2))return;anim(d>0?t:0,d)}
@@ -2646,7 +2646,7 @@ document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{
 /* v169b: тап по нижнему меню закрывает карточку артиста */
 /* v638→v651: «Лента» при открытом профиле — в NAV (closeChain + navBack) */
 /* v169d: страница всегда достаточно длинная, чтобы список доезжал до верха экрана (раньше при коротком списке прокрутка останавливалась на середине) */
-(function(){var A=document.querySelector('.app'),L=document.getElementById('list');function fix(){var b=document.body.classList;if(!b.contains('nolive')||b.contains('pgs')){A.style.minHeight='';return}var t=Math.round(L.getBoundingClientRect().top+(window.scrollY||0)-54);if(t<40){A.style.minHeight='';return}var m=t+window.innerHeight+'px';if(A.style.minHeight!==m)A.style.minHeight=m}
+(function(){var A=document.querySelector('.app'),L=document.getElementById('list');function fix(){var b=document.body.classList;if(!b.contains('nolive')||b.contains('pgs')){A.style.minHeight='';return}var t=Math.round(L.getBoundingClientRect().top+(window.scrollY||0)-54-(parseFloat(getComputedStyle(document.documentElement).paddingTop)||0));if(t<40){A.style.minHeight='';return}var m=t+window.innerHeight+'px';if(A.style.minHeight!==m)A.style.minHeight=m}
 window.fixAppMin=fix;window.addEventListener('resize',fix);window.addEventListener('scroll',fix,{passive:true});setInterval(fix,300);fix()})();
 /* v169e */
 (function(){var t=document.querySelector('.ttl');if(t)t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
@@ -4649,7 +4649,7 @@ window.estOpenAlbs=function(){gOpen({v:'albs'})};
 (function(){var nv=document.getElementById('nav'),was=false;if(!nv)return;
 nv.addEventListener('click',function(e){if(!window.estRel)document.body.classList.remove('norb');var b=e.target.closest('button');was=!!b&&[].indexOf.call(nv.children,b)===1&&document.body.classList.contains('pgs')},true);
 nv.addEventListener('click',function(){was=false})})();/* v635: с другой страницы «Лента» открывается там, где были (позиция запоминается), а не всегда сверху */
-document.getElementById('hrAll').addEventListener('click',function(){window.estRel=true;toTab2();window.estRel=false;document.body.classList.add('norb');var L=document.getElementById('list');if(!L)return;var y=Math.max(0,Math.round(L.getBoundingClientRect().top+(window.scrollY||0)-54));window.snapHold=Date.now()+700;window.scrollTo({top:y,left:0,behavior:'instant'});window.attopRefresh&&attopRefresh();window.rowBlurRefresh&&rowBlurRefresh()});
+document.getElementById('hrAll').addEventListener('click',function(){window.estRel=true;toTab2();window.estRel=false;document.body.classList.add('norb');var L=document.getElementById('list');if(!L)return;var y=Math.max(0,Math.round(L.getBoundingClientRect().top+(window.scrollY||0)-54-(parseFloat(getComputedStyle(document.documentElement).paddingTop)||0)));window.snapHold=Date.now()+700;window.scrollTo({top:y,left:0,behavior:'instant'});window.attopRefresh&&attopRefresh();window.rowBlurRefresh&&rowBlurRefresh()});
 addEventListener('scroll',function(){if((window.scrollY||0)<30&&document.body.classList.contains('norb')){document.body.classList.remove('norb');window.rowBlurRefresh&&rowBlurRefresh()}},{passive:true});
 function hKey(){return gKey()+'|'+(window.ALB||[]).map(function(a){return a.id}).join(',')}
 var oAR=window.albRender;window.albRender=function(){if(oAR)oAR.apply(this,arguments);hAlbums()};
