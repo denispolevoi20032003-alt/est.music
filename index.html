@@ -454,8 +454,8 @@ body.nolive .hero{display:none}
 body.nolive .tabs{margin-top:12px}
 .top.sch #upTop{opacity:0;pointer-events:none}
 
-/* v50: карточка артиста — отдельная страница (заезжает справа), кнопка «Назад» */
-#arc{transform:translateX(100%);transition:transform .38s cubic-bezier(.32,.72,0,1),visibility 0s .38s;box-shadow:-18px 0 40px rgba(0,0,0,.5)}
+/* v50: карточка артиста — отдельная страница (заезжает сверху), кнопка «Назад» */
+#arc{transform:translateY(-100%);transition:transform .38s cubic-bezier(.32,.72,0,1),visibility 0s .38s;box-shadow:0 18px 40px rgba(0,0,0,.5)}
 #arc.show{transform:none;transition:transform .38s cubic-bezier(.32,.72,0,1)}
 #arX{width:auto;height:44px;padding:0 14px 0 0;margin-left:-6px;justify-content:flex-start;gap:0;font-size:17px;font-weight:500}
 #arX svg{flex:none}
@@ -482,14 +482,6 @@ body.nolive .tabs{margin-top:12px}
 .apr>svg{flex:none;width:18px;height:18px;color:#8a8a90}
 
 /* v54: вход (заглушка), профили артиста, фиты без подтверждений */
-#lg{position:fixed;inset:0;z-index:300;background:#0e0e10;display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .35s ease}
-#lg.out{opacity:0;pointer-events:none}
-#lg .lgc{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-#lg h2{margin:6px 0 0;font-size:30px;font-weight:800}
-#lg p{margin:0 0 8px;color:#b9b9bd;font-size:15px;line-height:1.35}
-#lg input{width:100%;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:#0a0a0b;color:#fff;padding:0 14px;font-size:16px;text-align:center}
-#lg button{width:100%;height:48px;border-radius:14px;background:#2aabee;color:#fff;font-size:16px;font-weight:700}
-#lg small{color:#77777d;font-size:12px;line-height:1.35;margin-top:4px}
 #uA{cursor:pointer}
 .uh{display:none;grid-column:1/3;font-size:12px;line-height:1.35;color:#a9a9ae;padding:0 4px}
 .uh.on{display:block}
@@ -523,9 +515,6 @@ body.nolive .tabs{margin-top:12px}
 
 /* v55: аккаунт, один профиль артиста, выход */
 .uh.err{color:#ff8a80}
-#lg .lgr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-#lg .lgr button{width:auto;height:34px;padding:0 14px;border-radius:17px;background:rgba(255,255,255,.1);font-size:14px;font-weight:600}
-#lg .lgr:empty{display:none}
 #acc{display:none}
 body.pgs.accp #acc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:40px 24px;min-height:calc(100vh - 220px);justify-content:center;text-align:center}
 body.pgs.accp .stub{display:none}
@@ -1641,7 +1630,15 @@ window.STAR_TG=(function(){var o={inTG:false,user:null,initData:'',name:''},w=wi
   document.documentElement.classList.toggle('tgm',o.inTG);
   document.documentElement.classList.toggle('tgau',!!o.user);
   return o})();
-</script><style>.tgm #accOut{display:none}.tgau #lg{display:none}</style>
+</script><script>
+/* админы: определяются по Telegram-нику */
+window.STAR_ADMINS=['vipenine9','qqkayto'];
+window.isStarAdmin=function(k){return STAR_ADMINS.indexOf(String(k||'').replace(/^@/,'').toLowerCase())>=0};
+/* проверка в обычном браузере: ?tg=ник (внутри Telegram берётся настоящий аккаунт) */
+(function(){var T=window.STAR_TG;if(!T||T.user)return;var m=/[?&]tg=([^&#]+)/.exec(location.search);if(!m)return;
+  var n=decodeURIComponent(m[1]).replace(/^@/,'').trim();if(!n)return;
+  T.user={id:0,username:n};T.name=n;document.documentElement.classList.add('tgau')})();
+</script><style>.tgm #accOut{display:none}</style>
 <style id="v661">:root{--sat:max(env(safe-area-inset-top,0px),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)))}html body #arc.arpf .pfcv{height:calc(190px + var(--sat,0px));background-position:center 28%}</style>
 <script>window.estSat=function(){return parseFloat(getComputedStyle(document.documentElement).paddingTop)||0};try{history.scrollRestoration='manual'}catch(e){}</script>
 </head><body>
@@ -2196,26 +2193,16 @@ $('uGo').onclick=function(){
 var acc=document.createElement('div');acc.id='acc';$('stub').insertAdjacentElement('afterend',acc);
 function accR(){if(!ME.k){acc.innerHTML='';return}
   var n=T.filter(function(x){return x.by===ME.k}).length,p=ME.profile;
-  acc.innerHTML='<div class="av">'+esc((ME.tg.replace('@','')||'?').charAt(0).toUpperCase())+'</div><h3>'+esc(ME.tg)+'</h3><span class="s1">'+''+'</span><span class="s1">'+'Загружено треков: '+n+'</span><span class="s2">Демо-вход через Telegram. Артиста можно вписывать любого при каждой загрузке.</span><button class="out" id="accOut">Выйти из аккаунта</button>'}
+  acc.innerHTML='<div class="av">'+esc((ME.tg.replace('@','')||'?').charAt(0).toUpperCase())+'</div><h3>'+esc(ME.tg)+'</h3><span class="s1">'+''+'</span><span class="s1">'+'Загружено треков: '+n+'</span><span class="s2">Демо-вход через Telegram. Артиста можно вписывать любого при каждой загрузке.</span>'}
 $('nav').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=[].indexOf.call($('nav').children,b);document.body.classList.toggle('accp',i===3);if(i===3)accR()});
-acc.addEventListener('click',function(e){if(!e.target.closest('#accOut'))return;
-  $('sheet').classList.remove('show');
-  if($('arc').classList.contains('show')){var x=$('arX');if(x)x.click()}
-  window.starPreSwitch&&starPreSwitch();fpClose();ME={tg:'',k:'',profile:null};window.starPostSwitch&&starPostSwitch();$('uA').value='';accR();showLogin()});
-
-/* вход (заглушка вместо Telegram initData) */
-var lg=document.createElement('div');lg.id='lg';
-lg.innerHTML='<div class="lgc">'+star.replace(/__S__/g,46)+'<h2>Star</h2><p>Войди, чтобы загружать треки и отмечать артистов</p><input id="lgN" placeholder="Твоё имя в Telegram" maxlength="32" autocomplete="off"><button id="lgB" type="button">Войти через Telegram</button><div class="lgr" id="lgR"></div><small>Демо: вход ненастоящий. Аккаунты запоминаются, пока открыта страница.</small></div>';
-document.body.appendChild(lg);
-function showLogin(){$('lgN').value='';$('lgR').innerHTML=Object.keys(ACC).map(function(k){return '<button type="button" data-k="'+esc(k)+'">'+esc(ACC[k].tg)+'</button>'}).join('');lg.classList.remove('out')}
+/* вход через аккаунт Telegram (окна входа нет) */
+function showLogin(){}
 function doLogin(name){var raw=String(name||'').trim()||'user',k=raw.replace(/^@/,'').toLowerCase();
   window.starPreSwitch&&starPreSwitch();
   ME=ACC[k]||(ACC[k]={tg:'@'+raw.replace(/^@/,''),k:k,profile:null});if(window.STAR_TG&&STAR_TG.user&&STAR_TG.name.toLowerCase()===k)ME.tgId=STAR_TG.user.id;
   window.starPostSwitch&&starPostSwitch();
-  lg.classList.add('out');syncA();accR();$('nav').children[1].click();view()}
-$('lgB').onclick=function(){doLogin($('lgN').value)};window.starDoLogin=doLogin;
-$('lgN').addEventListener('keydown',function(e){if(e.key=='Enter')doLogin(this.value)});
-$('lgR').addEventListener('click',function(e){var b=e.target.closest('button');if(b)doLogin(ACC[b.dataset.k].tg)});
+  syncA();accR();$('nav').children[1].click();view()}
+window.starDoLogin=doLogin;
 /* v57: раскладка формы, счётчик описания */
 (function(){
   var af=$('uA').closest('.fld'),w=document.createElement('div');w.className='fa';af.parentNode.insertBefore(w,af);w.appendChild(af);w.appendChild(aH);
@@ -2977,7 +2964,7 @@ function editOpen(){var p=pf();D={nick:p.nick,status:p.status,ac:p.ac,ava:p.ava,
    '<div class="pfrm2"><button type="button" id="pfCx" data-a="covx">Убрать обложку</button><button type="button" id="pfAx" data-a="avx">Убрать фото</button></div></div>'+
    '<label class="pfl" for="pfNick">Никнейм</label><div class="pff" id="pfNk"><input id="pfNick" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(D.nick)+'"><span class="cn2" id="pfNn"></span></div><div class="pfer" id="pfEr"></div>'+
    
-   '<button type="button" class="pfsv" data-a="save">Сохранить</button><button type="button" class="pflo" data-a="out">Выйти из аккаунта</button>';
+   '<button type="button" class="pfsv" data-a="save">Сохранить</button>';
   edPrev();cnts();openOv()}
 function cnts(){var a=$('pfNn'),b=$('pfSn');if(a)a.textContent=D.nick.length+'/24';if(b)b.textContent=D.status.length?D.status.length+'/48':''}
 function edPrev(){var e=$('pfEc'),a=$('pfEa');if(!e||!a)return;
@@ -5281,7 +5268,7 @@ html body #gsh.full .gsb{touch-action:pan-y}
 body:not(.isadm) #favBtn{display:none!important}
 </style>
 <script id="v453s">(function(){
-function isA(){return !!(ME&&ME.k==='ad')}
+function isA(){return !!(ME&&isStarAdmin(ME.k))}
 try{Object.defineProperty(S,'admin',{configurable:true,enumerable:true,get:isA,set:function(){}})}catch(e){}
 function sync(){var a=isA(),B=document.body;B.classList.toggle('isadm',a);if(!a){var h=document.getElementById('hmBn');if(h&&h.classList.contains('on')){h.classList.remove('on');B.classList.remove('hbn');var n=document.getElementById('nav');if(n&&n.children[0])n.children[0].classList.remove('bn')}}}
 var ov=window.view;window.view=function(){var r=ov.apply(this,arguments);try{sync()}catch(e){}return r};
@@ -5889,9 +5876,9 @@ body.str #avg,body.str #avg.on{display:none!important}
 </style>
 <script id="v505s">(function(){
 var acc=document.getElementById('acc');if(!acc)return;
-function isA(){try{return !!(ME&&ME.k==='ad')}catch(e){return false}}
+function isA(){try{return !!(ME&&isStarAdmin(ME.k))}catch(e){return false}}
 function reset(){var o={};try{o=JSON.parse(DB.getItem('starUpl')||'{}')||{}}catch(e){o=window.__upl||{}}
- delete o.ad;delete o['ad#s'];window.__upl=o;try{DB.setItem('starUpl',JSON.stringify(o))}catch(e){}
+ var u=(ME&&ME.k)||'';delete o[u];delete o[u+'#s'];window.__upl=o;try{DB.setItem('starUpl',JSON.stringify(o))}catch(e){}
  }
 function put(){if(!isA()||!acc.querySelector('.pfbr'))return;var w=acc.querySelector('.admw');if(!w){w=document.createElement('div');w.className='admw';w.innerHTML='<button type="button" id="admRst" class="admbtn"><span>Админ-панель<i class="admn" id="admBdg"></i></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>'}var gb=acc.querySelector('.pgbtn'),h=gb&&gb.closest('#acc>*');if(h){if(w.parentNode!==acc||w.previousElementSibling!==h)h.insertAdjacentElement('afterend',w)}else if(w.parentNode!==acc)acc.appendChild(w)}
 acc.addEventListener('click',function(e){if(e.target.closest('#admRst')&&isA()&&window.admOpen)admOpen()});
@@ -6508,7 +6495,7 @@ function K(t){return t?(t.t+'|'+t.a):''}
 function nm(v){return String(v||'').trim().replace(/^@/,'').toLowerCase()}
 var D=window.DB;function J(k,d){return D?D.get(k,d):d}function W(k,v){if(D)D.set(k,v)}
 function me(){try{return ME}catch(e){return null}}
-function A(){var m=me();return !!(m&&m.k==='ad')}
+function A(){var m=me();return !!(m&&isStarAdmin(m.k))}
 /* жалобы, журнал */
 function groups(){var m={},o=[];J('star.reports',[]).forEach(function(r){var x=m[r.k];if(!x){x=m[r.k]={k:r.k,n:0,rs:{},ts:0,open:false,u:'',st:r.st};o.push(x)}x.n++;var rk=(r.r==='Другое'&&r.x)?'Другое: '+r.x:r.r;x.rs[rk]=(x.rs[rk]||0)+1;x.ts=Math.max(x.ts,r.ts||0);if((r.st||'new')==='new')x.open=true;else x.st=r.st;if(r.u)x.u=r.u});return o.sort(function(a,b){return b.ts-a.ts})}
 function openN(){return groups().filter(function(x){return x.open}).length}
