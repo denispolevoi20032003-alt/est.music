@@ -2576,7 +2576,7 @@ var sa=0,ly=0,lt=0,vv=0;function soft(t){var y=window.scrollY||0,x=y-t,v=Math.ma
 window.addEventListener('scroll',function(){var y=window.scrollY||0,nw=performance.now();if(nw-lt>0&&nw-lt<120){vv=vv*.4+(y-ly)/(nw-lt)*1000*.6}else vv=0;ly=y;lt=nw;if(busy||sa||touching||!active())return;var t=tgt();if(t<40||y>=t+120||Math.abs(y-t)<2||dir>=0||!blk(t))return;soft(t)},{passive:true});
 function end(){if(igA){igA=false;touching=false;td=0;return}lu=Date.now();touching=false;if(Math.abs(td)>6){dir=td>0?1:-1;clearTimeout(tm);go(dir)}else{clearTimeout(tm);tm=setTimeout(settle,90)}td=0}
 window.addEventListener('touchend',end,{passive:true});window.addEventListener('touchcancel',end,{passive:true});
-window.addEventListener('wheel',function(e){if(!active()||e.ctrlKey||!e.deltaY)return;var y=window.scrollY||0,t=tgt(),nw=Date.now();if(nw-lu>300)from=y;lu=nw;if(t<40)return;var d=e.deltaY>0?1:-1;if(!((d>0&&y<t-2&&from<=8)||(d<0&&y>2&&y<=t+2&&from>=t-14&&from<=t+2)))return;e.preventDefault();if(busy)return;busy=1;dir=d;clearTimeout(tm);window.scrollTo({top:d>0?t:0,behavior:'smooth'});setTimeout(function(){busy=0},650)},{passive:false});
+window.addEventListener('wheel',function(e){if(!active()||arBusy()||e.ctrlKey||!e.deltaY)return;if(e.target&&e.target.closest&&e.target.closest('#arc,#fp,.fplr,#gsh,#csh,#pgov,.pfo,.kbp'))return;var y=window.scrollY||0,t=tgt(),nw=Date.now();if(nw-lu>300)from=y;lu=nw;if(t<40)return;var d=e.deltaY>0?1:-1;if(!((d>0&&y<t-2&&from<=8)||(d<0&&y>2&&y<=t+2&&from>=t-14&&from<=t+2)))return;e.preventDefault();if(busy)return;busy=1;dir=d;clearTimeout(tm);window.scrollTo({top:d>0?t:0,behavior:'smooth'});setTimeout(function(){busy=0},650)},{passive:false});
 })();
 (function(){var st=document.querySelector('.cg .cgst');if(!st)return;function R(a,b){return a+Math.random()*(b-a)}
 for(var i=0;i<26;i++){var d=document.createElement('div');d.className='cgs';var z=R(5,13);d.style.cssText='left:'+R(0,100).toFixed(1)+'%;top:'+R(0,400).toFixed(0)+'px;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;--dx:'+R(-110,110).toFixed(0)+'px;--dy:'+R(-90,90).toFixed(0)+'px;--op:'+R(.35,.85).toFixed(2)+';animation:cfly '+R(8,22).toFixed(1)+'s ease-in-out '+(-R(0,20)).toFixed(1)+'s infinite alternate,ctwk '+R(2.5,7).toFixed(1)+'s ease-in-out '+(-R(0,6)).toFixed(1)+'s infinite';st.appendChild(d)}})();
@@ -7689,4 +7689,10 @@ var r=document.documentElement.style;if(a+b>0)r.setProperty('--sat',(a+b)+'px')}
 ap();try{W.onEvent('safeAreaChanged',ap);W.onEvent('contentSafeAreaChanged',ap);W.onEvent('fullscreenChanged',ap)}catch(e){}
 setTimeout(ap,300);setTimeout(ap,1200)})();
 </script>
+<style id="v662">/* v662: одинаковая ширина всех страниц. В десктопном Telegram у профиля (свой скролл) обычная полоса прокрутки съедала ~15px ширины, у остальных страниц — нет. Полосы скрыты везде, прокрутка работает как раньше. */
+html,html *{scrollbar-width:none!important;-ms-overflow-style:none!important}
+html ::-webkit-scrollbar,html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+/* v662: колесо/свайп в профиле не «протекает» на страницу под ним */
+html body #arc{overscroll-behavior:contain}
+</style>
 </body></html>
