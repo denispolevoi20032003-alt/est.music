@@ -1978,7 +1978,7 @@ fpCol(t,function(c){if(T[S.cur]===t){f.style.setProperty('--g',c);f.classList.to
 var tx=document.querySelector('.fplm');tx.classList.remove('sw');void tx.offsetWidth;tx.classList.add('sw')}}
 $('fpT').innerHTML=$('pT').innerHTML;$('fpA').innerHTML=arLinks(t.a,t);fpModeSync();if(window.fpQSync)fpQSync();$('fpQn').textContent=(S.cur+1)+' / '+T.length;fpRxSync();fpCmSync();fpTick();setTimeout(fpWarm,800)}
 function fpTick(){var t=T[S.cur];if(!t)return;var p=Math.min(1,S.pos/t.d),W=fpW||$('fpBar').clientWidth,x=p*W;$('fpFill').style.width=(p*100)+'%';$('fpStar').style.transform='translateX('+x+'px)';$('fpE').textContent=fmt(S.pos);$('fpD').textContent='-'+fmt(Math.max(0,t.d-S.pos))}
-function fpWarm(){T.forEach(function(x){if(x._col||x._cw)return;x._cw=1;fpCol(x,function(){})})}
+function fpWarm(){if(fpWarm._r)return;if(document.body.classList.contains('fpM')){setTimeout(fpWarm,400);return}fpWarm._r=1;var q=T.filter(function(x){return !(x._col||x._cw)});(function nx(){var x=q.shift();if(!x){fpWarm._r=0;return}if(x._col||x._cw){nx();return}x._cw=1;try{fpCol(x,function(){})}catch(e){}setTimeout(nx,120)})()}
 var FPMV=['--mt','--mr','--mb','--ml','--mrad'];
 /* на главном экране сверху мини-плеера нет — там обычный выезд/уход без «шторки» */
 function fpMiniVis(){var c=document.body.classList;return !(c.contains('nolive')&&c.contains('attop')&&!c.contains('pgs')&&!c.contains('aro')&&!c.contains('arK'))}
@@ -1986,23 +1986,26 @@ function fpMGeom(f,mp){var r=mp.getBoundingClientRect(),fr=f.getBoundingClientRe
 function fpMSet(f,g,p){var nv=$('nav'),a=g.a,q=function(x){return 1-Math.pow(1-x,4)},e=q(p),k=1-e,sx=1-q(Math.min(1,p*1.25)),o=Math.min(1,p*4),st=f.style,r=(g.rad*k).toFixed(2)+'px',cp='inset(0 '+(a.r*sx).toFixed(2)+'px '+((a.t*k+(a.b||0)*sx)).toFixed(2)+'px '+(a.l*sx).toFixed(2)+'px round '+r+' '+r+' '+r+' '+r+')';o=o*o*(3-2*o);
 /* пишем transform/clip-path напрямую (а не через CSS-переменные): переменные наследуются и пересчитывали стили всего плеера на каждом кадре */
 st.setProperty('transform','translate3d(0,'+(a.t*k).toFixed(2)+'px,0)','important');st.setProperty('clip-path',cp,'important');st.setProperty('-webkit-clip-path',cp,'important');st.opacity=o.toFixed(3);var mv=f._mv||(f._mv=document.getElementById('fpMv')||(function(){var d=document.createElement('div');d.id='fpMv';f.appendChild(d);return d})());mv.style.opacity=(1-e).toFixed(3);var s2=Math.min(1,p*1.6);if(nv)nv.style.setProperty('--fm',(s2*s2*(3-2*s2)).toFixed(3))}
-function fpMClean(f,B){var nv=$('nav');if(f._mv)f._mv.style.opacity='';B.classList.remove('fpM');FPMV.forEach(function(v){f.style.removeProperty(v)});f.style.removeProperty('clip-path');f.style.removeProperty('-webkit-clip-path');f.style.removeProperty('transform');f.style.opacity='';f.style.transform='';f.style.pointerEvents='';f.style.webkitMaskImage='';f.style.maskImage='';if(nv)nv.style.removeProperty('--fm')}
+function fpMClean(f,B){var nv=$('nav');if(f._mv)f._mv.style.opacity='';B.classList.remove('fpM');B.classList.add('fpMe');clearTimeout(fpMClean._t);fpMClean._t=setTimeout(function(){B.classList.remove('fpMe')},450);FPMV.forEach(function(v){f.style.removeProperty(v)});f.style.removeProperty('clip-path');f.style.removeProperty('-webkit-clip-path');f.style.removeProperty('transform');f.style.opacity='';f.style.transform='';f.style.pointerEvents='';f.style.webkitMaskImage='';f.style.maskImage='';if(nv)nv.style.removeProperty('--fm')}
 /* открытие: шторка тянется вверх из мини-плеера */
-function fpMorph(f,B,mp){var a0=performance.now(),D=520,id=0,g;
+function fpMorph(f,B,mp){var D=520,id=0,g,el=0,lt=0,rb=window.rowBlurRefresh,nq=null;
 f.style.transition='none';f.style.transform='none';f.style.opacity='0';B.classList.add('fpM');f.classList.add('show');
 g=fpMGeom(f,mp);
-function fin(){cancelAnimationFrame(id);fpMClean(f,B);f.style.transition='';f._mo=null}
+/* пока едет шторка, размытие строк списка не пересчитываем (getBoundingClientRect по всем строкам = лишний layout посреди анимации) */
+if(typeof rb==='function'&&!rb._q){nq=function(){};nq._q=1;window.rowBlurRefresh=nq}
+function fin(){cancelAnimationFrame(id);fpMClean(f,B);f.style.transition='';f._mo=null;if(nq){if(window.rowBlurRefresh===nq)window.rowBlurRefresh=rb;nq=null;setTimeout(function(){try{rb()}catch(e){}},80)}}
 f._mo=fin;fpMSet(f,g,0);
-id=requestAnimationFrame(function tk(n){if(!f._mo)return;var p=Math.min(1,(n-a0)/D);if(p<0)p=0;if(p>=1){fin();return}fpMSet(f,g,p);id=requestAnimationFrame(tk)})}
+/* время копим по кадрам и режем скачок до 34 мс: если первый кадр (layout+растр) завис, анимация не «перепрыгивает» вперёд, а продолжается плавно */
+id=requestAnimationFrame(function tk(n){if(!f._mo)return;if(!lt)lt=n;el+=Math.min(34,Math.max(0,n-lt));lt=n;var p=Math.min(1,el/D);if(p>=1){fin();return}fpMSet(f,g,p);id=requestAnimationFrame(tk)})}
 /* закрытие: та же шторка опускается обратно в мини-плеер */
-function fpMorphClose(f,B,mp,dy0,done){var a0=performance.now(),id=0,g,k0,D;
+function fpMorphClose(f,B,mp,dy0,done){var lt=0,el=0,id=0,g,k0,D;
 f.style.transition='none';f.style.pointerEvents='none';B.classList.remove('fpD','fpDr');B.style.removeProperty('--fpd');
 B.classList.add('fpM');f.style.transform='';f.style.webkitMaskImage='';f.style.maskImage='';
 g=fpMGeom(f,mp);k0=Math.max(0,Math.min(1,dy0/Math.max(1,g.a.t)));D=Math.round(Math.max(260,500*(1-k0)));
 function setK(k){fpMSet(f,g,1-Math.cbrt(k))}
 function fin(){cancelAnimationFrame(id);f._kc=null;f.style.transition='none';f.classList.remove('show');B.classList.remove('fps','fpC','fpCm');fpMClean(f,B);B.style.removeProperty('--fpr');void f.offsetWidth;f.style.transition='';var d=f._kd;f._kd=null;if(d)d()}
 f._kd=done||null;f._kc=fin;setK(k0);
-id=requestAnimationFrame(function tk(n){if(!f._kc)return;var u=Math.min(1,(n-a0)/D);if(u<0)u=0;if(u>=1){fin();return}setK(k0+(1-k0)*(1-Math.pow(1-u,3)));id=requestAnimationFrame(tk)})}
+id=requestAnimationFrame(function tk(n){if(!f._kc)return;if(!lt)lt=n;el+=Math.min(34,Math.max(0,n-lt));lt=n;var u=Math.min(1,el/D);if(u>=1){fin();return}setK(k0+(1-k0)*(1-Math.pow(1-u,3)));id=requestAnimationFrame(tk)})}
 function fpOpen(){fpW=$('fpBar').clientWidth;fpSync();setTimeout(fpWarm,800);var f=$('fp'),B=document.body,was=f.classList.contains('show'),red=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,mp=$('plr').querySelector('.mp');
 if(!was&&!f._kc&&!f._mo&&mp&&fpMiniVis()&&$('plr').style.display!=='none'&&!red){fpMorph(f,B,mp);return}
 f.classList.add('show');
@@ -7769,7 +7772,7 @@ html body #arc{overscroll-behavior:contain}
 <style id="pcwide">/* ПК: контент растёт вместе с окном, но не шире --pcw; фон и подложки тянутся на всё окно; нижняя панель и мини-плеер — не шире --bar */
 @media (min-width:431px) and (pointer:fine){
 :root{--pcw:860px;--bar:560px}
-html body .app,html body #arc,html body #pgov,html body #newsPg,html body #nwBk,html body #pgn,html body #admP,html body #gsh.full .gsb{max-width:var(--pcw)!important;margin-left:auto!important;margin-right:auto!important}
+html body .app,html body #pgov,html body #newsPg,html body #nwBk,html body #pgn,html body #admP,html body #gsh.full .gsb{max-width:var(--pcw)!important;margin-left:auto!important;margin-right:auto!important}
 html body .cg,html body .ctl .cg,html body #wvBg,html body #nbBlur,html body .fplr{max-width:none!important;margin-left:0!important;margin-right:0!important}
 html body .fplr,html body #fp{--pcw:100vw}
 html body::after{left:0!important;width:100%!important;transform:none!important;border-left:0!important;border-right:0!important}
@@ -7834,5 +7837,15 @@ html:has(body.accp)::after{content:"";position:fixed;inset:0;z-index:-1;pointer-
 </style>
 <style id="v668">/* v668: лента — то же: мягкие эллипсы вместо кругов (в JS) + дизеринг против колец */
 html body .cg::after{content:"";display:block!important;position:absolute;inset:0;filter:none!important;animation:none!important;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='1' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .03 0 0 0 -.008'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>") 0 0/180px 180px!important}
+</style>
+<style id="fpPerfIOS">
+/* iPhone: backdrop-filter внутри большого плеера пересчитывается каждый кадр, пока шторка тянется (clip-path) — на время анимации выключаем, после неё плавно возвращаем */
+body.fpM #fp>#fpQ::before,body.fpM #fp>#fpQ::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;opacity:0!important}
+body.fpMe #fp>#fpQ::before{transition:opacity .3s ease!important}
+</style>
+<style id="arwideFix">
+/* профиль артиста/юзера на ПК и в Telegram Desktop: карточка на всю ширину окна, содержимое — колонка 430px по центру.
+   Раньше «pcwide» сжимал #arc до --pcw, а боковые отступы считались от ширины окна (100vw) — контент схлопывался в узкую полоску */
+@media (min-width:431px) and (pointer:fine){html body #arc{max-width:none!important;margin-left:0!important;margin-right:0!important}}
 </style>
 </body></html>
