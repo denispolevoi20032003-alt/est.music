@@ -7702,7 +7702,9 @@ html body .nav.nav.nav.nav.nav.nav{width:min(calc(100% - 32px),var(--bar))!impor
 html body .player.player.player.player.player{max-width:calc(var(--bar) + 32px)!important}
 }
 @media (min-width:860px) and (pointer:fine){
-html body #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));column-gap:24px;align-content:start}
+html body #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));column-gap:56px;align-content:start}
+/* выделение играющего трека: скруглённое, одинаковые поля с обеих сторон, не заходит в соседнюю колонку; текст остаётся на месте */
+html body #list .it>.row.air.air{margin-left:-18px!important;margin-right:-12px!important;width:calc(100% + 30px)!important;padding-left:12px!important;padding-right:12px!important;border-radius:14px!important;box-sizing:border-box!important}
 }
 </style>
 </body></html>
