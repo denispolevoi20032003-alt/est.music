@@ -7689,14 +7689,17 @@ html ::-webkit-scrollbar,html::-webkit-scrollbar,body::-webkit-scrollbar{display
 /* v662: колесо/свайп в профиле не «протекает» на страницу под ним */
 html body #arc{overscroll-behavior:contain}
 </style>
-<style id="pcwide">/* ПК: интерфейс растёт вместе с окном, но не шире --pcw (меняй это число) */
+<style id="pcwide">/* ПК: контент растёт вместе с окном, но не шире --pcw; фон и подложки тянутся на всё окно; нижняя панель и мини-плеер — не шире --bar */
 @media (min-width:431px) and (pointer:fine){
-:root{--pcw:860px}
-html body .app,html body #arc,html body .cg,html body .ctl .cg,html body .fplr,html body #pgov,html body #newsPg,html body #nwBk,html body #pgn,html body #nbBlur,html body #admP,html body #gsh.full .gsb{max-width:var(--pcw)!important;margin-left:auto!important;margin-right:auto!important}
-html body::after{width:min(100%,var(--pcw))!important}
-html body .cg{clip-path:inset(0 3.75%)}
+:root{--pcw:860px;--bar:560px}
+html body .app,html body #arc,html body #pgov,html body #newsPg,html body #nwBk,html body #pgn,html body #admP,html body #gsh.full .gsb{max-width:var(--pcw)!important;margin-left:auto!important;margin-right:auto!important}
+html body .cg,html body .ctl .cg,html body #wvBg,html body #nbBlur,html body .fplr{max-width:none!important;margin-left:0!important;margin-right:0!important}
+html body .fplr,html body #fp{--pcw:100vw}
+html body::after{left:0!important;width:100%!important;transform:none!important;border-left:0!important;border-right:0!important}
+html body .cg{clip-path:none}
 html body .app{overflow-x:clip}
-html body .nav{max-width:560px}
+html body .nav.nav.nav.nav.nav.nav{width:min(calc(100% - 32px),var(--bar))!important;max-width:none!important}
+html body .player.player.player.player.player{max-width:calc(var(--bar) + 32px)!important}
 }
 @media (min-width:860px) and (pointer:fine){
 html body #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));column-gap:24px;align-content:start}
