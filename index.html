@@ -391,7 +391,7 @@ body.pgs .top,body.pgs .hero,body.pgs .tabs,body.pgs #pgw{display:none}
 .fplc button.fpt::before{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(var(--g,100,120,230),.85)}
 #fpRp.on .one{opacity:0}
 #fpRp.inf .one{opacity:1}
-.fplr{max-width:none;margin:0;padding-left:max(24px,calc((100vw - 430px)/2 + 24px));padding-right:max(24px,calc((100vw - 430px)/2 + 24px))}
+.fplr{max-width:none;margin:0;padding-left:max(24px,calc((min(100vw,var(--pcw,100vw)) - 430px)/2 + 24px));padding-right:max(24px,calc((min(100vw,var(--pcw,100vw)) - 430px)/2 + 24px))}
 .fplr>#fpL{position:absolute;inset:0}
 #fpL::after{background:linear-gradient(180deg,rgba(14,14,16,0) 0,rgba(14,14,16,.1) 45%,rgba(14,14,16,.36) 100%)}
 .fplr:not(.fpon)>#fpL{opacity:.75}
@@ -1325,12 +1325,12 @@ body:not(.attop):not(.fpD):not(.fpC):not(.fpO) #plr .mp{-webkit-transform:transl
 /* v228: плеер — страница, которая листается вниз; очередь растворяется снизу */
 #fp{display:block;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0;scrollbar-width:none;--qh:116px;--cs:min(var(--cw),max(200px,calc(100dvh - 458px - var(--sat,0px))))}
 #fp::-webkit-scrollbar{display:none}
-#fp>#fpPg{display:flex;flex-direction:column;align-items:center;width:100%;height:calc(100% - var(--qh));padding:calc(2px + var(--sat,0px)) max(24px,calc((100vw - 430px)/2 + 24px)) 12px}
+#fp>#fpPg{display:flex;flex-direction:column;align-items:center;width:100%;height:calc(100% - var(--qh));padding:calc(2px + var(--sat,0px)) max(24px,calc((min(100vw,var(--pcw,100vw)) - 430px)/2 + 24px)) 12px}
 #fpPg>*{position:relative;z-index:1}
 #fp #fpC{touch-action:pan-y}
 #fp.fpq0>#fpPg{height:100%}
 #fp.fpq0>#fpQ,#fp.fpq0>#fpQf{display:none}
-#fp>#fpQ{padding:2px max(24px,calc((100vw - 430px)/2 + 24px)) calc(84px + env(safe-area-inset-bottom,0px))}
+#fp>#fpQ{padding:2px max(24px,calc((min(100vw,var(--pcw,100vw)) - 430px)/2 + 24px)) calc(84px + env(safe-area-inset-bottom,0px))}
 #fp>#fpQf{position:sticky;bottom:0;display:block;height:78px;margin-top:-78px;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(14,14,16,0),#0e0e10 90%)}
 #fpQ .fqt{font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6px;letter-spacing:.2px}
 #fpQ .fqr{gap:12px;padding:5px 0;cursor:pointer;-webkit-user-select:none;user-select:none}
@@ -1339,7 +1339,7 @@ body:not(.attop):not(.fpD):not(.fpC):not(.fpO) #plr .mp{-webkit-transform:transl
 
 /* v229: очередь — матовая стеклянная панель без обводок; снизу виден один трек, остальное листается */
 #fp{touch-action:pan-y;--qh:calc(91px + env(safe-area-inset-bottom,0px));--cs:min(calc(min(100vw,430px) - 16px),max(200px,calc(100dvh - 306px - var(--qh) - var(--sat,0px))))}
-#fp>#fpQ{position:relative;z-index:2;margin:0 max(12px,calc((100vw - 430px)/2 + 12px)) calc(18px + env(safe-area-inset-bottom,0px));padding:14px 14px 10px;border:0;outline:0;background:none;box-shadow:none}
+#fp>#fpQ{position:relative;z-index:2;margin:0 max(12px,calc((min(100vw,var(--pcw,100vw)) - 430px)/2 + 12px)) calc(18px + env(safe-area-inset-bottom,0px));padding:14px 14px 10px;border:0;outline:0;background:none;box-shadow:none}
 #fp>#fpQ::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:calc(1 - var(--qd,0));transition:opacity .35s ease-out;border-radius:26px;background:linear-gradient(180deg,rgba(var(--g,255,255,255),.22) 0%,rgba(var(--g,255,255,255),.1) 32%,rgba(14,14,16,.6) 75%,rgba(10,10,12,.85) 100%);-webkit-backdrop-filter:blur(30px) saturate(1.3) brightness(.68);backdrop-filter:blur(30px) saturate(1.3) brightness(.68);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,.35) 20px,rgba(0,0,0,.8) 44px,#000 70px);mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,.35) 20px,rgba(0,0,0,.8) 44px,#000 70px)}
 #fpQ .fqt{font-size:13px;font-weight:600;line-height:17px;color:rgba(255,255,255,.62);margin:0 0 6px 2px;letter-spacing:.2px}
 #fpQ .fqr{border-radius:14px}
@@ -2708,6 +2708,8 @@ var I={
 function hk(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
 function pf(){if(!ME||!ME.k)return null;
   if(!ME.pf)ME.pf={nick:ME.tg.replace(/^@/,''),status:'',ac:5,ava:'',cov:'',slots:[null,null,null,null,null,null],claimed:{},shown:null,saved:false};
+  /* возвращаем сохранённые настройки профиля */
+  if(!ME.pf.saved)Object.assign(ME.pf,(DB.get('starPF',{})||{})[ME.k]||{});
   return ME.pf}
 function ini(s){return esc((s||'?').trim().charAt(0).toUpperCase()||'?')}
 function bg(u){return u?"background-image:url('"+u+"')":''}
@@ -2980,6 +2982,7 @@ function edPrev(){var e=$('pfEc'),a=$('pfEa');if(!e||!a)return;
 function save(){var p=pf(),er=nkErr(D.nick);
   if(er){var f=$('pfNk');$('pfEr').textContent=er;f.classList.add('bad');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');return}
   p.nick=D.nick.trim();p.status=D.status.trim();p.ac=D.ac;p.ava=D.ava;p.cov=D.cov;p.saved=true;
+  var all=DB.get('starPF',{})||{};all[ME.k]={nick:p.nick,status:p.status,ac:p.ac,ava:p.ava,cov:p.cov,saved:true};DB.set('starPF',all);
   try{var u=$('uA');if(u&&(!u.value||u.value===D.prev))u.value=p.nick}catch(e){}
   var us=[p.cov,p.ava].filter(Boolean),done=false;
   function go(){if(done)return;done=true;pfRender()}
@@ -7686,10 +7689,13 @@ html ::-webkit-scrollbar,html::-webkit-scrollbar,body::-webkit-scrollbar{display
 /* v662: колесо/свайп в профиле не «протекает» на страницу под ним */
 html body #arc{overscroll-behavior:contain}
 </style>
-<style id="pcwide">/* ПК: интерфейс тянется на всю ширину окна */
+<style id="pcwide">/* ПК: интерфейс растёт вместе с окном, но не шире --pcw (меняй это число) */
 @media (min-width:431px) and (pointer:fine){
-html body .app,html body #arc,html body .cg,html body .ctl .cg,html body .fplr,html body #pgov,html body #newsPg,html body #nwBk,html body #pgn,html body #nbBlur,html body #admP,html body #gsh.full .gsb{max-width:100%!important}
-html body::after{width:100%!important}
+:root{--pcw:860px}
+html body .app,html body #arc,html body .cg,html body .ctl .cg,html body .fplr,html body #pgov,html body #newsPg,html body #nwBk,html body #pgn,html body #nbBlur,html body #admP,html body #gsh.full .gsb{max-width:var(--pcw)!important;margin-left:auto!important;margin-right:auto!important}
+html body::after{width:min(100%,var(--pcw))!important}
+html body .cg{clip-path:inset(0 3.75%)}
+html body .app{overflow-x:clip}
 html body .nav{max-width:560px}
 }
 @media (min-width:860px) and (pointer:fine){
