@@ -7686,6 +7686,14 @@ html ::-webkit-scrollbar,html::-webkit-scrollbar,body::-webkit-scrollbar{display
 /* v662: колесо/свайп в профиле не «протекает» на страницу под ним */
 html body #arc{overscroll-behavior:contain}
 </style>
-<style>/* ПК: свечение не выходит за боковые края приложения */
-@media (min-width:431px){html body .cg{clip-path:inset(0 3.75%)}}</style>
+<style id="pcwide">/* ПК: интерфейс тянется на всю ширину окна */
+@media (min-width:431px) and (pointer:fine){
+html body .app,html body #arc,html body .cg,html body .ctl .cg,html body .fplr,html body #pgov,html body #newsPg,html body #nwBk,html body #pgn,html body #nbBlur,html body #admP,html body #gsh.full .gsb{max-width:100%!important}
+html body::after{width:100%!important}
+html body .nav{max-width:560px}
+}
+@media (min-width:860px) and (pointer:fine){
+html body #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));column-gap:24px;align-content:start}
+}
+</style>
 </body></html>
