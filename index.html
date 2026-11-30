@@ -1620,12 +1620,17 @@ window.DB=(function(){var mem={},ok=true,hooks=[];
     onWrite:function(fn){hooks.push(fn)}}})();
 /* Telegram Mini App: данные пользователя и подпись initData (сервер проверит её на VPS) */
 window.STAR_TG=(function(){var o={inTG:false,user:null,initData:'',name:''},w=window.Telegram&&Telegram.WebApp;
-  if(w&&w.initData){o.inTG=true;o.initData=w.initData;
+  /* запас: если telegram-web-app.js не загрузился, берём данные запуска прямо из адреса */
+  var d=(w&&w.initData)||'',hu=null;
+  if(!d){try{d=new URLSearchParams(location.hash.slice(1)).get('tgWebAppData')||''}catch(e){}}
+  if(d){try{hu=JSON.parse(new URLSearchParams(d).get('user'))}catch(e){}}
+  o.script=!!w;
+  if(d){o.inTG=true;o.initData=d;
     try{w.ready()}catch(e){}
     try{w.expand()}catch(e){}
     try{if(w.disableVerticalSwipes)w.disableVerticalSwipes()}catch(e){}
     try{if(w.setHeaderColor)w.setHeaderColor('#0e0e10');if(w.setBackgroundColor)w.setBackgroundColor('#0e0e10')}catch(e){}
-    var u=w.initDataUnsafe&&w.initDataUnsafe.user;
+    var u=(w&&w.initDataUnsafe&&w.initDataUnsafe.user)||hu;
     if(u&&u.id){o.user=u;o.name=u.username||('id'+u.id)}}
   document.documentElement.classList.toggle('tgm',o.inTG);
   document.documentElement.classList.toggle('tgau',!!o.user);
@@ -2843,7 +2848,7 @@ function likesH(p){
 function lkRow(t,j){var fd=window.fmt||function(){return ''},cv=cover(t).replace(/<\/div>$/,'<span class="eqm"><i></i><i></i><i></i></span></div>');
   return '<div class="it"><div class="row" data-a="lplay" data-j="'+j+'">'+cv+'<div class="meta"><b>'+esc(t.t)+'</b><div class="al">'+artH(esc(t.a))+'<span class="du">'+fd(t.d)+'</span></div></div><div class="st"><span class="lkme">'+(t.my==='l'?'🔥':t.my==='w'?'🤩':'💩')+'</span></div><button type="button" class="kb" data-kb="'+t.id+'" aria-label="Ещё"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button></div></div>'}
 function pfRender(pop){
-  var p=pf();if(!p){acc.innerHTML='';return}
+  var p=pf();if(!p){var g=window.STAR_TG||{};acc.innerHTML='<div style="padding:120px 24px;text-align:center;color:#9a9aa0"><b style="color:#fff">Вход не выполнен</b><p>Скрипт Telegram: '+(g.script?'загружен':'не загружен')+'<br>Данные запуска: '+(g.initData?'есть':'нет')+'<br>Пользователь: '+(g.user?'есть':'нет')+'</p></div>';return}
   clean(p);pfOrd();try{if(window.pgScan)pgScan()}catch(e){}var tab=p.tab||'me',xp=xpOf(p),li=lvl(xp),mx=li>=TH.length-1,tot=totals(),up=p.shown!=null&&lvl(xp)>lvl(p.shown);
   var h0=acc.offsetHeight;if(h0)acc.style.minHeight=h0+'px';setTimeout(function(){acc.style.minHeight=''},400);acc.classList.toggle('lk',tab=='likes');acc.innerHTML=(tab=='likes'?backH()+likesH(p):meH(p,pop,xp,li,mx,tot));
   p.shown=xp;SIG=sig();
