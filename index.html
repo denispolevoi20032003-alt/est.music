@@ -1659,6 +1659,9 @@ html body .pftabs::before{content:"";position:absolute;top:0;bottom:0;left:50%;w
 <style id="upwide">/* окно добавления трека/альбома: как остальные страницы — колонка 430px по центру, на широком экране по бокам общий фон */
 @media (min-width:600px){html body #sheet.sheet{max-width:430px;margin-left:auto!important;margin-right:auto!important}}
 </style>
+<style id="arwide">/* профиль артиста/юзера: как большой плеер и «мой профиль» — карточка на всю ширину окна (свой фон по всей ширине, ничего из-под неё не просвечивает, в т.ч. фон плеера), содержимое остаётся колонкой 430px по центру */
+html body #arc{max-width:none;margin:0;padding-left:max(16px,calc((100vw - 430px)/2 + 16px));padding-right:max(16px,calc((100vw - 430px)/2 + 16px))}
+</style>
 </head><body>
 <div class="app">
   <div class="top">
