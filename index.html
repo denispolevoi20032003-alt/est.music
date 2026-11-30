@@ -5,7 +5,7 @@
 <meta name="format-detection" content="telephone=no"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Star — прототип</title>
 <style>
-:root{color-scheme:dark;--bg:#000;--tx:#fff;--mut:#b9b9bd;--line:#2a2a2d;--card:#0e0e10;--red:#2979ff;--grn:#39e06a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;--bg:#000;--tx:#fff;--mut:#b9b9bd;--line:#2a2a2d;--card:#0e0e10;--red:#2979ff;--grn:#39e06a;box-sizing:border-box;padding-top:var(--sat,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
@@ -194,7 +194,7 @@ body.rxo .top>*,body.rxo .hero,body.rxo #lvBox,body.rxo .head,body.rxo .tabs but
 .mp{background:rgba(44,44,48,.42)}
 .app{padding-top:8px}
 /* v258: прилипает ровно там, где стоит в покое (padding-top .app = 8px) — без рывка шапки в последние пиксели скролла вверх */
-.top{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:15;height:32px;gap:0}
+.top{position:sticky;top:calc(var(--sat,0px) + 8px);z-index:15;height:32px;gap:0}
 .top::before{content:"";position:absolute;left:-16px;right:-16px;top:-14px;bottom:-24px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.7) 0,rgba(0,0,0,.45) 55%,rgba(0,0,0,0) 100%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(to bottom,#000 50%,transparent 100%);mask-image:linear-gradient(to bottom,#000 50%,transparent 100%);opacity:0;transition:opacity .2s ease}
 body.scr .top::before{opacity:1}
 #favBtn{width:36px;height:32px;display:flex;align-items:center;justify-content:flex-start;position:relative;z-index:1}
@@ -230,7 +230,7 @@ body.pgs .top,body.pgs .hero,body.pgs .tabs,body.pgs #pgw{display:none}
 #rxp{border-radius:17px;padding:2px}
 #rxp button{width:26px;height:26px;font-size:15px;line-height:26px}
 /* v38: полноэкранный плеер */
-.fplr{position:fixed;inset:0;z-index:70;max-width:430px;margin:0 auto;background:#0e0e10;display:flex;flex-direction:column;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 24px calc(30px + env(safe-area-inset-bottom,0px));transform:translateY(100%);visibility:hidden;transition:transform .42s cubic-bezier(.22,.9,.28,1),visibility 0s .42s;touch-action:none}
+.fplr{position:fixed;inset:0;z-index:70;max-width:430px;margin:0 auto;background:#0e0e10;display:flex;flex-direction:column;align-items:center;padding:calc(8px + var(--sat,0px)) 24px calc(30px + env(safe-area-inset-bottom,0px));transform:translateY(100%);visibility:hidden;transition:transform .42s cubic-bezier(.22,.9,.28,1),visibility 0s .42s;touch-action:none}
 .fplr.show{transform:none;visibility:visible;transition:transform .42s cubic-bezier(.22,.9,.28,1)}
 .fplr button{display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;color:#fff}
 #fpX{width:64px;height:40px;flex:none}
@@ -308,7 +308,7 @@ body.pgs .top,body.pgs .hero,body.pgs .tabs,body.pgs #pgw{display:none}
 #fpP svg{width:26px;height:26px}
 .fplc button svg{width:28px;height:28px}
 /* v38: сетка, компактность, плавность паузы и свечения, кнопки повтор/вперемешку */
-.fplr{--cw:calc(min(100vw,430px) - 48px);--cs:min(var(--cw),max(240px,calc(100dvh - 294px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))));padding:calc(2px + env(safe-area-inset-top,0px)) 24px calc(16px + env(safe-area-inset-bottom,0px))}
+.fplr{--cw:calc(min(100vw,430px) - 48px);--cs:min(var(--cw),max(240px,calc(100dvh - 294px - var(--sat,0px) - env(safe-area-inset-bottom,0px))));padding:calc(2px + var(--sat,0px)) 24px calc(16px + env(safe-area-inset-bottom,0px))}
 #fpX{width:64px;height:44px}
 .fplm{margin-top:16px}
 #fpT{font-size:21px}
@@ -408,7 +408,7 @@ body.pgs .top,body.pgs .hero,body.pgs .tabs,body.pgs #pgw{display:none}
 .rxl .rxc span,.rxl .hem{width:10px;height:10px;font-size:9px;line-height:10px}
 .rxl .hrt svg{width:12px;height:12px;margin:0}
 #fpA .arl1{cursor:pointer}
-#arc{position:fixed;inset:0;z-index:80;max-width:430px;margin:0 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,rgba(var(--g,100,120,230),.38),#0e0e10 340px),#0e0e10;padding:calc(8px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px));transform:translateY(100%);visibility:hidden;transition:transform .45s cubic-bezier(.32,.72,0,1),visibility 0s .45s}
+#arc{position:fixed;inset:0;z-index:80;max-width:430px;margin:0 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,rgba(var(--g,100,120,230),.38),#0e0e10 340px),#0e0e10;padding:calc(8px + var(--sat,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px));transform:translateY(100%);visibility:hidden;transition:transform .45s cubic-bezier(.32,.72,0,1),visibility 0s .45s}
 #arc.show{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.32,.72,0,1)}
 #arc button{display:flex;align-items:center;color:#fff;text-align:left}
 #arX{width:64px;height:44px;justify-content:center}
@@ -1088,7 +1088,7 @@ body.pgs .cg{opacity:0!important;visibility:hidden!important;transition:none!imp
 .btl .car .cov:not(.img){background:radial-gradient(120% 100% at 30% 15%,#2c2c30 0,#121214 55%,#08080a 100%)!important}
 .btl .car .cov:not(.img) svg{filter:none!important}
 /* v163: плеер как в референсе — круглый X и таблетка сверху, подпись очереди, комментарии слева, один переключатель режимов справа, эмодзи справа */
-.fplr{--cs:min(var(--cw),max(220px,calc(100dvh - 330px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))))}
+.fplr{--cs:min(var(--cw),max(220px,calc(100dvh - 330px - var(--sat,0px) - env(safe-area-inset-bottom,0px))))}
 .fptb{display:flex;align-items:center;justify-content:space-between;width:100%;flex:none;margin-top:4px}
 #fpX{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .fppl{display:flex;align-items:center;height:44px;padding:0 6px;border-radius:22px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
@@ -1112,7 +1112,7 @@ body.pgs .app{min-height:0}
 
 
 /* v164: полноэкранный плеер — единый стиль кнопок */
-.fplr{--cs:min(var(--cw),max(220px,calc(100dvh - 344px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))))}
+.fplr{--cs:min(var(--cw),max(220px,calc(100dvh - 344px - var(--sat,0px) - env(safe-area-inset-bottom,0px))))}
 .fplr:not([style*="--g"]){--g:255,255,255}
 /* прогресс: звёздочка поменьше */
 #fpStar{left:-6px;margin-top:-6px;width:12px;height:12px}
@@ -1334,9 +1334,9 @@ body:not(.attop):not(.fpD):not(.fpC):not(.fpO) #plr .mp{-webkit-transform:transl
 #fpG,.fplr #fpG{filter:blur(70px)}
 
 /* v228: плеер — страница, которая листается вниз; очередь растворяется снизу */
-#fp{display:block;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0;scrollbar-width:none;--qh:116px;--cs:min(var(--cw),max(200px,calc(100dvh - 458px - env(safe-area-inset-top,0px))))}
+#fp{display:block;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0;scrollbar-width:none;--qh:116px;--cs:min(var(--cw),max(200px,calc(100dvh - 458px - var(--sat,0px))))}
 #fp::-webkit-scrollbar{display:none}
-#fp>#fpPg{display:flex;flex-direction:column;align-items:center;width:100%;height:calc(100% - var(--qh));padding:calc(2px + env(safe-area-inset-top,0px)) max(24px,calc((100vw - 430px)/2 + 24px)) 12px}
+#fp>#fpPg{display:flex;flex-direction:column;align-items:center;width:100%;height:calc(100% - var(--qh));padding:calc(2px + var(--sat,0px)) max(24px,calc((100vw - 430px)/2 + 24px)) 12px}
 #fpPg>*{position:relative;z-index:1}
 #fp #fpC{touch-action:pan-y}
 #fp.fpq0>#fpPg{height:100%}
@@ -1349,7 +1349,7 @@ body:not(.attop):not(.fpD):not(.fpC):not(.fpO) #plr .mp{-webkit-transform:transl
 #fpQ .fqr .meta b{font-size:15px;font-weight:500}
 
 /* v229: очередь — матовая стеклянная панель без обводок; снизу виден один трек, остальное листается */
-#fp{touch-action:pan-y;--qh:calc(91px + env(safe-area-inset-bottom,0px));--cs:min(calc(min(100vw,430px) - 16px),max(200px,calc(100dvh - 306px - var(--qh) - env(safe-area-inset-top,0px))))}
+#fp{touch-action:pan-y;--qh:calc(91px + env(safe-area-inset-bottom,0px));--cs:min(calc(min(100vw,430px) - 16px),max(200px,calc(100dvh - 306px - var(--qh) - var(--sat,0px))))}
 #fp>#fpQ{position:relative;z-index:2;margin:0 max(12px,calc((100vw - 430px)/2 + 12px)) calc(18px + env(safe-area-inset-bottom,0px));padding:14px 14px 10px;border:0;outline:0;background:none;box-shadow:none}
 #fp>#fpQ::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:calc(1 - var(--qd,0));transition:opacity .35s ease-out;border-radius:26px;background:linear-gradient(180deg,rgba(var(--g,255,255,255),.22) 0%,rgba(var(--g,255,255,255),.1) 32%,rgba(14,14,16,.6) 75%,rgba(10,10,12,.85) 100%);-webkit-backdrop-filter:blur(30px) saturate(1.3) brightness(.68);backdrop-filter:blur(30px) saturate(1.3) brightness(.68);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,.35) 20px,rgba(0,0,0,.8) 44px,#000 70px);mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,.35) 20px,rgba(0,0,0,.8) 44px,#000 70px)}
 #fpQ .fqt{font-size:13px;font-weight:600;line-height:17px;color:rgba(255,255,255,.62);margin:0 0 6px 2px;letter-spacing:.2px}
@@ -1423,7 +1423,7 @@ body.pgs.accp #acc{display:block;padding:0;min-height:0;gap:0;text-align:left}
 .pfrc:first-child{border-left:0}
 .pfrc.z{opacity:.4}
 .pfnote{margin-top:10px;font-size:12px;line-height:1.4;color:#6f6f76}
-.pftabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;display:flex;margin:-14px -16px 0;padding:0 12px;background:rgba(0,0,0,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.pftabs{position:sticky;top:var(--sat,0px);z-index:6;display:flex;margin:-14px -16px 0;padding:0 12px;background:rgba(0,0,0,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .pftabs button{height:46px;display:flex;align-items:center;gap:4px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff}
 .pftabs svg{width:18px;height:18px}
 .pfbr{position:relative;display:flex;align-items:center;flex-wrap:nowrap;gap:8px;margin-top:16px}
@@ -1444,7 +1444,7 @@ body.pgs.accp #acc{display:block;padding:0;min-height:0;gap:0;text-align:left}
 .pfem2 .e{font-size:26px;opacity:.35;letter-spacing:.3em;margin-bottom:16px;filter:grayscale(1)}
 .pfem2 p{font-size:15px;margin:0 0 6px}
 .pfem2 span{font-size:13px;color:#6f6f76;line-height:1.4;display:block;max-width:240px;margin:0 auto}
-body.accp #acc.lk::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:#000;z-index:7}
+body.accp #acc.lk::before{content:"";position:fixed;left:0;right:0;top:0;height:var(--sat,0px);background:#000;z-index:7}
 .pfrp{position:relative;display:flex;align-items:center;gap:14px;padding:12px;border:1px solid var(--hl);border-radius:16px;cursor:pointer}
 .pfrp.pfem{border-style:dashed;color:#6f6f76;font-size:14px;justify-content:center;height:108px}
 .pfrp.pfem svg{width:16px;height:16px;margin-right:8px}
@@ -1560,8 +1560,8 @@ body.plrX #plr{z-index:16!important}
 #list .row{filter:blur(var(--bl,0px)) opacity(var(--bo,1))}
 #arc{--hl:rgba(255,255,255,.12);--dim:#8a8a90}
 #arc.arpf{background:#000!important;padding-top:0}
-#arc.arpf #arX{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:6;width:36px;height:36px;margin:calc(8px + env(safe-area-inset-top,0px)) 0 calc(-44px - env(safe-area-inset-top,0px)) 4px;padding:0;justify-content:center;border-radius:50%;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-#arc.arpf .pfcv{height:calc(140px + env(safe-area-inset-top,0px));margin:0 -16px}
+#arc.arpf #arX{position:sticky;top:calc(8px + var(--sat,0px));z-index:6;width:36px;height:36px;margin:calc(8px + var(--sat,0px)) 0 calc(-44px - var(--sat,0px)) 4px;padding:0;justify-content:center;border-radius:50%;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#arc.arpf .pfcv{height:calc(140px + var(--sat,0px));margin:0 -16px}
 .plrRc{position:absolute;inset:3px;border-radius:50%;background-size:cover;background-position:center;overflow:hidden;display:flex;align-items:center;justify-content:center;background-color:#17171a}
 .plrRc svg{width:45%;height:45%;opacity:.5}
 .plrRa{position:absolute;top:-7px;left:50%;margin-left:-9px;width:18px;height:18px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center}
@@ -1642,6 +1642,7 @@ window.STAR_TG=(function(){var o={inTG:false,user:null,initData:'',name:''},w=wi
   document.documentElement.classList.toggle('tgau',!!o.user);
   return o})();
 </script><style>.tgm #accOut{display:none}.tgau #lg{display:none}</style>
+<style id="v661">:root{--sat:max(env(safe-area-inset-top,0px),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)))}html body #arc.arpf .pfcv{height:calc(190px + var(--sat,0px));background-position:center 28%}</style>
 </head><body>
 <div class="app">
   <div class="top">
@@ -3284,7 +3285,7 @@ var im=new Image();im.onload=function(){try{var c=document.createElement('canvas
 /* v277: третья вкладка нижнего меню — новости (вместо заглушки «В разработке») */
 #newsPg{display:none}
 body.pgs.nws:not(.accp):not(.hm) .stub{display:none}
-body.pgs.nws:not(.accp):not(.hm) #newsPg{display:block;position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:3;background:#000}
+body.pgs.nws:not(.accp):not(.hm) #newsPg{display:block;position:fixed;left:0;right:0;top:var(--sat,0px);bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:3;background:#000}
 #newsFr{display:block;width:100%;height:100%;border:0;background:#000}
 </style>
 <div id="newsPg"><button type="button" class="nwdn" id="nwDn" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10.5l5 4 5-4"/></svg></button><iframe id="newsFr" title="Новости"></iframe></div>
@@ -3499,7 +3500,7 @@ body:has(.csh.show):not(.fps) .nav{z-index:800!important}
 #sheet.show>div{animation:u3in .34s cubic-bezier(.32,.72,0,1)}
 @keyframes u3in{from{transform:translateY(100%)}to{transform:none}}
 #sheet>div>*:not(#u3){display:none!important}
-#u3{display:flex;flex-direction:column;height:100%;min-height:0;padding-top:env(safe-area-inset-top,0px)}
+#u3{display:flex;flex-direction:column;height:100%;min-height:0;padding-top:var(--sat,0px)}
 #u3 .u3h{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 8px}
 #u3 .u3h b{font-size:16px;font-weight:600}
 #u3 .u3h button,#u3 .u3h i{width:36px;height:36px;border-radius:50%;background:#111113;display:flex;align-items:center;justify-content:center;flex:none}
@@ -3869,7 +3870,7 @@ window.view=function(){try{T.forEach(function(t){if(t&&t.pk)delete t.pk})}catch(
 #u3ch .cx{padding:12px;color:#9a9aa0;font-size:15px;text-align:center;border-radius:14px}
 #albPg{display:none}
 body.pgs.hm .stub{display:none}
-body.pgs.hm #albPg{display:block;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 190px}
+body.pgs.hm #albPg{display:block;padding:calc(var(--sat,0px) + 18px) 16px 190px}
 #albPg h1{font-size:28px;font-weight:700;margin:6px 2px 22px}
 #albPg h2{font-size:17px;font-weight:600;margin:0 2px 12px}
 #albPg .alg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
@@ -3897,7 +3898,7 @@ albRender()})();
 </style>
 <style id="v372">/* v372: страница без заголовка «Лента»; «Жанры» и «Новинки альбомов» в одном стиле */
 #albPg h1{display:none}
-body.pgs.hm #albPg{padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
+body.pgs.hm #albPg{padding-top:calc(var(--sat,0px) + 22px)}
 #feed{margin:0 0 30px}
 #albPg .sh{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px;font-size:17px;font-weight:600}
 #albPg .sh b{display:flex;align-items:center;gap:8px;font-weight:600}
@@ -4896,7 +4897,7 @@ body.hbn #upTop{display:none!important}
 /* v425: альбом — на весь экран; белые кнопки */
 #gsh .gsb{transition:transform .32s cubic-bezier(.32,.72,0,1),height .34s cubic-bezier(.32,.72,0,1),border-radius .3s,max-width .3s}
 #gsh.full .gsb{height:100%;max-width:430px;border-radius:0}
-#gsh.full .gsh2{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+#gsh.full .gsh2{padding-top:calc(14px + var(--sat,0px))}
 #gsh.ap #gsB{padding-bottom:calc(196px + env(safe-area-inset-bottom,0px))}
 #gsB .alv{--h:calc(var(--ah)*1deg);margin:0 -14px}
 #gsB .alh{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 18px 6px;overflow:hidden}
@@ -5122,7 +5123,7 @@ html body #gsh.alm .gsdn{display:flex;align-items:center;justify-content:center;
 html body #gsh.alm .gsdn:active{color:#fff;transform:translateY(2px)}
 html body #gsh.alm .gsdn svg{width:28px;height:28px;display:block}
 html body #gsh.alm .gsbk,html body #gsh.alm .gst,html body #gsh.alm .gsx{display:none!important}
-html body #gsh.alm .gsh2{justify-content:center;padding:calc(6px + env(safe-area-inset-top,0px)) 0 0}
+html body #gsh.alm .gsh2{justify-content:center;padding:calc(6px + var(--sat,0px)) 0 0}
 #gsB .alac{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 20px;margin-top:20px}
 #gsB .alac .alsd{display:flex;align-items:center;gap:12px}
 #gsB .alac .alsd.l{justify-content:flex-end}
@@ -5248,8 +5249,8 @@ html body #gsB .alrh svg{width:100%;height:100%;display:block}
 <style id="v452b">
 /* v452: в «Все альбомы» вместо крестика — стрелка вниз, как в альбоме */
 html body #gsh.albs .gsx,html body #gsh.albs .gsbk{display:none!important}
-html body #gsh.albs .gsh2{padding-top:calc(34px + env(safe-area-inset-top,0px))}
-html body #gsh.albs .gsdn{display:flex;align-items:center;justify-content:center;position:absolute;top:calc(6px + env(safe-area-inset-top,0px));left:50%;margin:0 0 0 -32px;width:64px;height:28px;padding:0;border:0;background:none;color:rgba(255,255,255,.5);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s,transform .2s}
+html body #gsh.albs .gsh2{padding-top:calc(34px + var(--sat,0px))}
+html body #gsh.albs .gsdn{display:flex;align-items:center;justify-content:center;position:absolute;top:calc(6px + var(--sat,0px));left:50%;margin:0 0 0 -32px;width:64px;height:28px;padding:0;border:0;background:none;color:rgba(255,255,255,.5);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s,transform .2s}
 html body #gsh.albs .gsdn:active{color:#fff;transform:translateY(2px)}
 html body #gsh.albs .gsdn svg{width:24px;height:24px;display:block}
 html body #gsh.full .gsb{touch-action:pan-y}
@@ -5292,11 +5293,11 @@ sync()})();</script>
 .pgst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.pgst>div{background:rgba(255,255,255,.04);border-radius:12px;padding:9px 6px;text-align:center}
 .pgst b{display:block;font-size:14px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}.pgst span{display:block;margin-top:2px;font-size:10.5px;color:var(--mut,#8c8c8d)}
 .pgbtn{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:10px;height:40px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-weight:600}.pgbtn:active{opacity:.7}
-#pgn{position:fixed;left:0;right:0;top:calc(10px + env(safe-area-inset-top,0px));z-index:900;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+#pgn{position:fixed;left:0;right:0;top:calc(10px + var(--sat,0px));z-index:900;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
 .pgnt{display:flex;align-items:center;gap:10px;max-width:min(92vw,420px);padding:9px 14px;border-radius:16px;background:rgba(28,28,31,.96);border:1px solid rgba(255,255,255,.09);box-shadow:0 8px 24px rgba(0,0,0,.55);color:#fff;opacity:0;transform:translateY(-10px);transition:opacity .28s,transform .28s}
 .pgnt.on{opacity:1;transform:none}.pgnt i{font-style:normal;font-size:17px;line-height:1}.pgnt b{display:block;font-size:13px;font-weight:600}.pgnt span{display:block;font-size:11.5px;color:#9a9aa0;margin-top:1px}
 .pgnt.xp i{color:#7fb0ff;font-weight:700}.pgnt.lvl,.pgnt.rk{border-color:rgba(255,200,87,.5)}.pgnt.cp{border-color:rgba(127,176,255,.5)}.pgnt.dc{border-color:rgba(255,95,95,.5)}.pgnt.ach{border-color:rgba(180,140,255,.5)}
-#pgov{position:fixed;inset:0;z-index:600;background:#000;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}#pgov.on{display:flex}
+#pgov{position:fixed;inset:0;z-index:600;background:#000;display:none;flex-direction:column;padding-top:var(--sat,0px)}#pgov.on{display:flex}
 .pgh{display:flex;align-items:center;gap:10px;padding:12px 14px 6px}.pgbk{display:flex;align-items:center;gap:2px;height:32px;padding:0 10px 0 6px;border-radius:16px;background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-weight:600}
 .pght{margin-left:auto;text-align:right;font-size:13px;font-weight:700;color:#fff}.pght span{display:block;font-size:11px;font-weight:400;color:#8c8c8d;margin-top:2px}
 .pgtabs{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;scrollbar-width:none;flex:none}.pgtabs::-webkit-scrollbar{display:none}
@@ -5390,8 +5391,8 @@ html body #nav.nav.nav.nav.nav.nav.nav.nav.nav.nav>button:nth-child(3){display:n
 /* новости открываются как альбом: выезжают снизу, сверху стрелка закрытия */
 @keyframes nwUp{from{transform:translateY(100%)}to{transform:none}}
 @keyframes nwDown{from{transform:translate3d(0,var(--nwy,0px),0)}to{transform:translate3d(0,100vh,0)}}
-html body.pgs.nws:not(.accp):not(.hm) #newsPg{top:env(safe-area-inset-top,0px)!important;background:radial-gradient(120% 40% at 50% 0%,rgba(255,255,255,.07),rgba(255,255,255,0) 70%),#000!important;animation:nwUp .34s cubic-bezier(.32,.72,0,1)}
-html body.nwc #newsPg{display:block!important;position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px)!important;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:3;background:radial-gradient(120% 40% at 50% 0%,rgba(255,255,255,.07),rgba(255,255,255,0) 70%),#000!important;animation:nwDown .3s cubic-bezier(.3,.7,.3,1) forwards}
+html body.pgs.nws:not(.accp):not(.hm) #newsPg{top:var(--sat,0px)!important;background:radial-gradient(120% 40% at 50% 0%,rgba(255,255,255,.07),rgba(255,255,255,0) 70%),#000!important;animation:nwUp .34s cubic-bezier(.32,.72,0,1)}
+html body.nwc #newsPg{display:block!important;position:fixed;left:0;right:0;top:var(--sat,0px)!important;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:3;background:radial-gradient(120% 40% at 50% 0%,rgba(255,255,255,.07),rgba(255,255,255,0) 70%),#000!important;animation:nwDown .3s cubic-bezier(.3,.7,.3,1) forwards}
 body.nwo #sgx{display:block}
 #newsPg .nwdn{position:absolute;left:50%;top:6px;z-index:2;display:flex;align-items:center;justify-content:center;width:64px;height:28px;margin-left:-32px;padding:0;border:0;background:none;color:rgba(255,255,255,.5);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s,transform .2s}
 #newsPg .nwdn:active{color:#fff;transform:translateY(2px)}
@@ -5687,14 +5688,14 @@ setTimeout(function(){try{sync();updDot()}catch(e){}},400);
 window.pgVerify=function(){var sum=0,bad=0,T50=[280,287,295,304,314,324,335,346,358,371,385,399,414,430,447,464,482,500,519,539,560,581,603,626,650,674,699,724,750,777,805,833,862,892,923,954,986,1018,1051,1085,1120,1155,1191,1228,1266,1304,1343,1382,1422];for(var L=1;L<50;L++){sum+=PGX(L);if(PGX(L)!==T50[L-1])bad++}return{sum:sum,mismatch:bad,expectedSum:35257}};
 })();
 </script>
-<style id="nwBack">/* стрелка как у альбома: маленькая, слева сверху */html body #newsPg .nwdn{left:50%!important;top:6px!important;margin:0 0 0 -20px!important;width:40px!important;height:36px!important;padding:0!important;z-index:10!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#fff!important}html body #newsPg .nwdn svg{width:22px!important;height:22px!important;stroke-width:2.2!important}html body #newsPg #newsFr{top:46px!important;height:calc(100% - 46px)!important}body.pgs.nws:not(.accp) .top{display:flex}body.pgs.nws:not(.accp) #albPg{display:block;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 190px}body.pgs.nws:not(.accp) #sgx,body.pgs.nws:not(.accp) #sg{display:block}body.pgs.nws:not(.accp):not(.nolive) #hmLive{display:block}body.pgs.nws:not(.accp) #hmBn.on{display:block}html body.nwc #newsPg,html body #newsPg{will-change:transform}html body.pgs.nws:not(.accp):not(.hm) #newsPg,html body.nwc #newsPg{z-index:16!important}</style><style id="nwSmooth">#newsPg{overscroll-behavior:none}</style><style id="nwBg">/* v483: свечение на главной не меняется при открытии новостей */html body.nws:not(.hm):not(.accp) #avg b:nth-child(1){--x:-170px;--y:-4vh;--s:1}html body.nws:not(.hm):not(.accp) #avg b:nth-child(2){--x:175px;--y:50vh;--s:.9}html body.nws:not(.hm):not(.accp) #avg b:nth-child(3){--x:-10px;--y:78vh;--s:1.15}</style><script>/* v483: фон страницы новостей = то же свечение, что на главной */(function(){var B=document.body,pg=document.getElementById('newsPg'),av=document.getElementById('avg');if(!pg||!av)return;
+<style id="nwBack">/* стрелка как у альбома: маленькая, слева сверху */html body #newsPg .nwdn{left:50%!important;top:6px!important;margin:0 0 0 -20px!important;width:40px!important;height:36px!important;padding:0!important;z-index:10!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#fff!important}html body #newsPg .nwdn svg{width:22px!important;height:22px!important;stroke-width:2.2!important}html body #newsPg #newsFr{top:46px!important;height:calc(100% - 46px)!important}body.pgs.nws:not(.accp) .top{display:flex}body.pgs.nws:not(.accp) #albPg{display:block;padding:calc(var(--sat,0px) + 18px) 16px 190px}body.pgs.nws:not(.accp) #sgx,body.pgs.nws:not(.accp) #sg{display:block}body.pgs.nws:not(.accp):not(.nolive) #hmLive{display:block}body.pgs.nws:not(.accp) #hmBn.on{display:block}html body.nwc #newsPg,html body #newsPg{will-change:transform}html body.pgs.nws:not(.accp):not(.hm) #newsPg,html body.nwc #newsPg{z-index:16!important}</style><style id="nwSmooth">#newsPg{overscroll-behavior:none}</style><style id="nwBg">/* v483: свечение на главной не меняется при открытии новостей */html body.nws:not(.hm):not(.accp) #avg b:nth-child(1){--x:-170px;--y:-4vh;--s:1}html body.nws:not(.hm):not(.accp) #avg b:nth-child(2){--x:175px;--y:50vh;--s:.9}html body.nws:not(.hm):not(.accp) #avg b:nth-child(3){--x:-10px;--y:78vh;--s:1.15}</style><script>/* v483: фон страницы новостей = то же свечение, что на главной */(function(){var B=document.body,pg=document.getElementById('newsPg'),av=document.getElementById('avg');if(!pg||!av)return;
 var BL=[[-170,-4,1,'--ag1',.48,.18],[175,50,.9,'--ag2',.40,.15],[-10,78,1.15,'--ag3',.43,.15]];
 function paint(){try{var cs=getComputedStyle(av),k=parseFloat(av.style.getPropertyValue('--k')||cs.getPropertyValue('--k')),W=Math.min(innerWidth*1.18,540),H=innerHeight,top=pg.offsetTop||0,L=[];
 if(!(k>0))k=.62;k*=.55;BL.forEach(function(b){var c=cs.getPropertyValue(b[3]).trim()||'96,120,255',r=Math.round(W/2*b[2]),cx=Math.round(innerWidth/2+b[0]),cy=Math.round(b[1]*H/100+W/2-top);
 L.push('radial-gradient(circle '+r+'px at '+cx+'px '+cy+'px,rgba('+c+','+(b[4]*k).toFixed(3)+') 0,rgba('+c+','+(b[5]*k).toFixed(3)+') 60%,rgba('+c+',0) 100%)')});
 pg.style.setProperty('--nwbg',L.join(',')+',#000')}catch(e){}}
 var was=false;new MutationObserver(function(){var on=B.classList.contains('nws');if(on&&!was)paint();was=on}).observe(B,{attributes:true,attributeFilter:['class']});
-window.addEventListener('resize',function(){if(B.classList.contains('nws'))paint()})})();</script><style id="nwBkS">html body #gsh:not(.full) #gsB .agc,html body #gsh:not(.full) #gsB .alr{animation:none!important;opacity:1!important;transform:none!important}html body #gsh .gsbk,html body #gsh.tv .gsbk{display:none!important}html body #gsh .gsx{width:26px!important;height:26px!important}html body #gsh .gsx svg{width:12px!important;height:12px!important}html body #gsh .gsb{will-change:transform}html body #newsPg,html body.nwc #newsPg,html body.pgs.nws:not(.accp):not(.hm) #newsPg{top:0!important;bottom:0!important}html body #newsPg .nwdn.nwdn{top:calc(6px + env(safe-area-inset-top,0px))!important}html body #newsPg #newsFr#newsFr{top:calc(46px + env(safe-area-inset-top,0px))!important;height:calc(100% - 46px - env(safe-area-inset-top,0px))!important}html body #newsPg,html body.nwc #newsPg,html body.pgs.nws:not(.accp):not(.hm) #newsPg{background:transparent!important;box-shadow:none!important}html body #newsPg::before{content:"";position:absolute;left:0;right:0;top:0;bottom:0;z-index:-1;pointer-events:none;background:var(--nwbg,#000)}html body #newsPg::after{display:none!important;content:"";position:absolute;left:0;right:0;top:0;height:calc(46px + env(safe-area-inset-top,0px));z-index:-1;pointer-events:none;background:rgba(10,10,12,.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5)}html body.nwr #avg{transition:none!important}/* v486: при сворачивании новостей позади чёрный фон (как у альбома), потом плавно гаснет */#nwBk{display:none!important;position:fixed;left:0;right:0;top:0;bottom:0;background:#000;opacity:0;pointer-events:none;z-index:16;transition:none}body.nwk #nwBk{opacity:1;transition:none}</style><script>(function(){var pg=document.getElementById('newsPg');if(!pg||document.getElementById('nwBk'))return;var d=document.createElement('div');d.id='nwBk';pg.parentNode.insertBefore(d,pg)})();</script><style id="v488">/* v491: строки списка эфира — копия «Последних релизов» *//* v490: кнопка «Эфир» появляется, когда админ включает эфир верхней звездой (body.hbn); v488: кнопка «Эфир» в нижней панели (только пока идёт стрим) + страница эфира со списком загруженных треков */
+window.addEventListener('resize',function(){if(B.classList.contains('nws'))paint()})})();</script><style id="nwBkS">html body #gsh:not(.full) #gsB .agc,html body #gsh:not(.full) #gsB .alr{animation:none!important;opacity:1!important;transform:none!important}html body #gsh .gsbk,html body #gsh.tv .gsbk{display:none!important}html body #gsh .gsx{width:26px!important;height:26px!important}html body #gsh .gsx svg{width:12px!important;height:12px!important}html body #gsh .gsb{will-change:transform}html body #newsPg,html body.nwc #newsPg,html body.pgs.nws:not(.accp):not(.hm) #newsPg{top:0!important;bottom:0!important}html body #newsPg .nwdn.nwdn{top:calc(6px + var(--sat,0px))!important}html body #newsPg #newsFr#newsFr{top:calc(46px + var(--sat,0px))!important;height:calc(100% - 46px - var(--sat,0px))!important}html body #newsPg,html body.nwc #newsPg,html body.pgs.nws:not(.accp):not(.hm) #newsPg{background:transparent!important;box-shadow:none!important}html body #newsPg::before{content:"";position:absolute;left:0;right:0;top:0;bottom:0;z-index:-1;pointer-events:none;background:var(--nwbg,#000)}html body #newsPg::after{display:none!important;content:"";position:absolute;left:0;right:0;top:0;height:calc(46px + var(--sat,0px));z-index:-1;pointer-events:none;background:rgba(10,10,12,.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5)}html body.nwr #avg{transition:none!important}/* v486: при сворачивании новостей позади чёрный фон (как у альбома), потом плавно гаснет */#nwBk{display:none!important;position:fixed;left:0;right:0;top:0;bottom:0;background:#000;opacity:0;pointer-events:none;z-index:16;transition:none}body.nwk #nwBk{opacity:1;transition:none}</style><script>(function(){var pg=document.getElementById('newsPg');if(!pg||document.getElementById('nwBk'))return;var d=document.createElement('div');d.id='nwBk';pg.parentNode.insertBefore(d,pg)})();</script><style id="v488">/* v491: строки списка эфира — копия «Последних релизов» *//* v490: кнопка «Эфир» появляется, когда админ включает эфир верхней звездой (body.hbn); v488: кнопка «Эфир» в нижней панели (только пока идёт стрим) + страница эфира со списком загруженных треков */
 html body #nav.nav.nav.nav.nav.nav.nav.nav.nav.nav.nav.nav.nav.nav.nav button.stb{display:none!important}
 html body.hbn #nav.nav.nav.nav.nav.nav.nav.nav.nav.nav.nav.nav.nav.nav.nav button.stb{display:flex!important;order:1;color:#ff453a!important;animation:stbIn .5s cubic-bezier(.34,1.56,.64,1)}
 html body.hbn #nav.nav.nav.nav.nav.nav.nav.nav.nav.nav.nav.nav.nav.nav.nav button.stb.on{color:#fff!important}
@@ -5709,7 +5710,7 @@ button.stb .sbd{position:absolute;right:0;top:0;width:8px;height:8px;border-radi
 @keyframes stbIn{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
 @keyframes stbW{0%,100%{opacity:.3}45%{opacity:1}}
 @keyframes stbD{50%{opacity:.35}}
-#strPg{display:none;padding:calc(env(safe-area-inset-top,0px) + 18px) 0 190px}
+#strPg{display:none;padding:calc(var(--sat,0px) + 18px) 0 190px}
 body.pgs.str #strPg{display:block;animation:stbPg .35s cubic-bezier(.2,.8,.25,1)}
 body.pgs.str .stub{display:none}
 @keyframes stbPg{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -5829,8 +5830,8 @@ function clean(){if(b.classList.contains('lv')||b.classList.contains('pop')){b.c
 clean();new MutationObserver(clean).observe(b,{attributes:true,attributeFilter:['class']})})();</script>
 <style id="v498">
 #stL .atg{display:inline-flex;align-items:center;flex:none;height:16px;margin-right:7px;padding:0 6px;border-radius:5px;background:#2a2a2e;color:#c4c4ca;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1}
-html body #strPg{position:relative;padding-top:calc(env(safe-area-inset-top,0px) + 6px)!important}
-html body #strPg .sh{position:absolute;top:calc(env(safe-area-inset-top,0px) + 6px);right:0;margin:0}
+html body #strPg{position:relative;padding-top:calc(var(--sat,0px) + 6px)!important}
+html body #strPg .sh{position:absolute;top:calc(var(--sat,0px) + 6px);right:0;margin:0}
 html body #strPg h1{margin:5px 0 0!important;font-size:28px!important;font-weight:700!important;letter-spacing:-.02em!important}
 html body #strPg .ss{margin:5px 0 0!important;font-size:14px!important;font-weight:500!important;letter-spacing:0!important;color:#8c8c8d!important}
 html body #strPg .stw{position:relative;overflow:hidden;margin-top:16px!important;padding:0 14px 0 12px!important;height:46px;border-radius:23px!important;border:1px solid rgba(145,70,255,.38)!important;background:linear-gradient(90deg,rgba(145,70,255,.2),rgba(145,70,255,.05) 60%,rgba(145,70,255,0))!important;gap:10px!important;box-shadow:0 0 18px rgba(145,70,255,.12)}
@@ -6473,7 +6474,7 @@ g('kbp').addEventListener('click',function(e){var b=e.target.closest('button[dat
 })();</script>
 <style id="v593">
 #toast{z-index:10001}
-#admP{position:fixed;inset:0;z-index:8;background:#000;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px);max-width:430px;margin:0 auto}
+#admP{position:fixed;inset:0;z-index:8;background:#000;display:none;flex-direction:column;padding-top:var(--sat,0px);max-width:430px;margin:0 auto}
 #admP.show{display:flex}
 #admP .ah{display:flex;align-items:center;justify-content:flex-start;gap:4px;padding:14px 12px 6px}
 #admP .ah b{font-size:20px}
@@ -6597,7 +6598,7 @@ html body.rxo #gsh #gap{-webkit-filter:blur(8px);filter:blur(8px);opacity:.45}
 #chX{min-width:44px!important;min-height:44px!important}
 .fpr button,#fpRx button{min-height:44px}
 /* ---------- экран поиска (нав.4) ---------- */
-#ssc{position:fixed;inset:0;z-index:1200;background:#050506;display:none;flex-direction:column;color:#fff;padding-top:env(safe-area-inset-top,0px)}
+#ssc{position:fixed;inset:0;z-index:1200;background:#050506;display:none;flex-direction:column;color:#fff;padding-top:var(--sat,0px)}
 #ssc.show{display:flex}
 #ssc .sh{display:flex;align-items:center;gap:4px;padding:8px 8px 6px;flex:none}
 #ssc .sb{flex:none;width:44px;height:44px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center}
@@ -6876,7 +6877,7 @@ html body.plrNow.plrNow.plrNow.plrNow.plrNow.plrNow.plrNow:not(.fps):not(.fpO):n
 /* v614: комментарии — на весь экран, выезжают снизу; карточки с цветом автора; стрелка сверху, как у альбома */
 @keyframes cmUp{from{transform:translateY(100%)}to{transform:none}}
 html body #csh.show>div{animation:cmUp .34s cubic-bezier(.2,.8,.25,1)}
-html body #csh>div{height:100dvh;max-height:none;background:#000;border-radius:0;border:0;box-shadow:none;overflow:hidden;padding:env(safe-area-inset-top,0px) 0 0;will-change:transform}
+html body #csh>div{height:100dvh;max-height:none;background:#000;border-radius:0;border:0;box-shadow:none;overflow:hidden;padding:var(--sat,0px) 0 0;will-change:transform}
 html body #csh #chX{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;flex:none;width:64px;height:44px;min-width:0!important;min-height:0!important;margin:-2px auto -14px;padding:0;border:0;border-radius:0;background:none;color:rgba(255,255,255,.5);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s,transform .2s}
 html body #csh #chX:active{color:#fff;transform:translateY(2px)}
 html body #csh #chX svg{width:24px;height:24px;display:block}
@@ -7040,7 +7041,7 @@ html body #csh .cb2 input:focus{box-shadow:inset 0 0 0 1px rgba(41,121,255,.6)}
 /* v620: комментарии — как меню «⋮»: отступ сверху, скругление, полоска для закрытия; открываются поверх меню */
 html body .csh,html body:not(.fps) .csh,html body.pon:not(.fps) .csh,html body.fps .csh,html body.fps:has(#gsh.show) .csh{z-index:2100!important}
 html body #csh{background:rgba(0,0,0,.5)}
-html body #csh>div{height:calc(100dvh - max(56px,calc(env(safe-area-inset-top,0px) + 16px)));max-height:none;background:#141416;border-radius:22px 22px 0 0;padding:0;box-shadow:none}
+html body #csh>div{height:calc(100dvh - max(56px,calc(var(--sat,0px) + 16px)));max-height:none;background:#141416;border-radius:22px 22px 0 0;padding:0;box-shadow:none}
 html body #csh #chX{display:block;flex:none;width:100%;height:auto;min-height:0!important;margin:0;padding:10px 0 12px;border:0;border-radius:0;background:none;color:inherit;cursor:pointer;transform:none!important}
 html body #csh #chX svg{display:none}
 html body #csh #chX::before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:#3a3a3e;margin:0 auto}
@@ -7679,5 +7680,12 @@ html body.nwq.pgs.hm #hmBn.on{animation:none!important}
 function sync(){var c=B.classList,news=c.contains('nws')||c.contains('nwc')||c.contains('nwo')||c.contains('nwr');
 if(news){if(!c.contains('nwq'))c.add('nwq')}else if(!c.contains('hm')&&c.contains('nwq'))c.remove('nwq')}
 new MutationObserver(sync).observe(B,{attributes:true,attributeFilter:['class']});sync()})();
+</script>
+<script>/* v661: отступ под «островок» в Telegram Mini App */
+(function(){var W=window.Telegram&&Telegram.WebApp;if(!W)return;
+function ap(){try{var a=(W.safeAreaInset&&W.safeAreaInset.top)||0,b=(W.contentSafeAreaInset&&W.contentSafeAreaInset.top)||0;
+var r=document.documentElement.style;if(a+b>0)r.setProperty('--sat',(a+b)+'px')}catch(e){}}
+ap();try{W.onEvent('safeAreaChanged',ap);W.onEvent('contentSafeAreaChanged',ap);W.onEvent('fullscreenChanged',ap)}catch(e){}
+setTimeout(ap,300);setTimeout(ap,1200)})();
 </script>
 </body></html>
