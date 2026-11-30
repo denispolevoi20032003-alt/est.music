@@ -7848,4 +7848,17 @@ body.fpMe #fp>#fpQ::before{transition:opacity .3s ease!important}
    Раньше «pcwide» сжимал #arc до --pcw, а боковые отступы считались от ширины окна (100vw) — контент схлопывался в узкую полоску */
 @media (min-width:431px) and (pointer:fine){html body #arc{max-width:none!important;margin-left:0!important;margin-right:0!important}}
 </style>
+<style id="bgSame">
+/* фон не меняется при расширении окна: на ПК (от 900px) отключены затемняющая накладка body::after и тонированная подложка body::before — фон такой же, как на узком экране */
+html body::after,html body::before{display:none!important}
+</style>
+<style id="lkBarClear">
+/* вкладка «Нравится»: верхняя полоса с кнопкой «Профиль» прозрачная — как шапка на странице профиля (без тёмной подложки и размытия) */
+html body .pftabs,html body #acc .pftabs{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .pftabs::before,html body #acc .pftabs::before{display:none!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+</style>
+<style id="arColW">
+/* профиль артиста/юзера: колонка с кнопками растёт вместе с окном до --pcw (860px на ПК), дальше — по центру; фон остаётся на всё окно */
+html body #arc{padding-left:max(16px,calc((100vw - min(100vw,var(--pcw,430px)))/2 + 16px))!important;padding-right:max(16px,calc((100vw - min(100vw,var(--pcw,430px)))/2 + 16px))!important}
+</style>
 </body></html>
