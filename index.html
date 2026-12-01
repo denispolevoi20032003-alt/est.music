@@ -8209,6 +8209,15 @@ addEventListener('resize',rq);addEventListener('scroll',function(){if(W)clear()}
 })();</script>
 <style id="pcAlb">
 @media (min-width:1500px) and (pointer:fine){
+html body #pcAlbSec{display:none;margin:44px 0 0;padding:0 2px 8px}
+html body #pcAlbSec .gnh{padding:0 0 14px}
+html body #pcAlbSec .gnh b{font-size:20px;letter-spacing:0}
+html body #pcAlbSec .pcAlbNav{display:flex;gap:8px}
+html body #pcAlbSec .pcAlbNav button{width:38px;height:38px;margin:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);color:#fff}
+html body #pcAlbSec .pcAlbNav button:hover{background:rgba(255,255,255,.2)}
+html body #pcAlbSec .pcAlbNav svg{width:20px;height:20px}
+html body #pcAlbSec .hrow{margin:0 -4px;padding:2px 4px 6px;gap:18px;scroll-snap-type:none}
+html body #pcAlbSec .hc.al{width:168px}
 html body #list .row.alr .atg{display:inline-flex;align-items:center;flex:none;height:20px;margin:0 8px 0 auto;padding:0 8px;border-radius:7px;background:#2a2a2e;color:#c4c4ca;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1}
 html body #list#list>.it.alh{grid-row:1;align-self:end;padding:0 0 8px;pointer-events:none}
 html body #list#list>.it.alh b{display:block;font-size:20px;font-weight:700;color:#fff;letter-spacing:0;line-height:1.2}
@@ -8217,33 +8226,30 @@ html body #list .row.alr .alx{flex:none;width:18px;height:18px;margin-left:0;col
 }
 </style>
 <script id="pcAlbJs">(function(){
-/* альбомы в списке «Последние релизы» (ПК): свежие первыми, не больше AL_MAX, по клику открываются как в ленте */
+/* «Новинки альбомов» под списком «Последние релизы» (ПК): те же карточки, что в ленте; клик открывает альбом */
 var AL_MAX=20,mq=matchMedia('(min-width:1500px) and (pointer:fine)');function on(){return mq.matches}
 var L=document.getElementById('list');if(!L||typeof setList!=='function')return;
-function plur(n){var a=n%10,c=n%100;return n+' '+(c>10&&c<20?'треков':a==1?'трек':a>1&&a<5?'трека':'треков')}
-function rowA(al){var cur=S.started?T[S.cur]:null,now=!!(cur&&cur.alb&&String(cur.albId)===String(al.id)),bg=window.estAlbCover?estAlbCover(al):(al.img||''),n=(al.tr||[]).length;
- return '<div class="it"><div class="row alr'+(now?' air':'')+'" data-alb="'+esc(String(al.id))+'" role="button" tabindex="0"><div class="cov img" style="background:'+bg+'">'+(now?'<span class="eqm'+(!S.play?' pz':'')+'"><i></i><i></i><i></i></span>':'')+'</div>'
- +'<div class="meta"><b>'+esc(al.t)+'</b><div class="al"><span class="ar"><span class="an">'+esc(al.a)+'</span></span><span class="du">'+plur(n)+'</span></div></div>'
- +'<span class="atg atr">Альбом</span><svg class="alx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div></div>'}
-function tm(n){var r=n.querySelector&&n.querySelector('.row[data-id]');var t=r?T[+r.dataset.id]:null;return (t&&t.at)||0}
 function all(){return (window.ALB||[]).slice().sort(function(a,b){return (b.at||0)-(a.at||0)}).concat((window.DEMOALB||[]).filter(function(d){return d&&d.tr}))}
-var o=window.setList;
-window.setList=function(html){
- try{if(on()&&S.tab=='all'&&!S.q&&!S.fav&&S.sort=='def'){
-  var al=all().slice(0,AL_MAX);
-  if(al.length){var t=document.createElement('template');t.innerHTML=html;var nodes=[].slice.call(t.content.childNodes).filter(function(n){return n.nodeType===1}),out=nodes.slice();
-   var h=document.createElement('template');h.innerHTML='<div class="it alh"><b>Альбомы</b></div>';out.push(h.content.firstElementChild);al.forEach(function(a){var w=document.createElement('template');w.innerHTML=rowA(a);out.push(w.content.firstElementChild)});
-   var d=document.createElement('div');out.forEach(function(n){d.appendChild(n)});html=d.innerHTML}}}catch(e){}
- return o.call(this,html)};
-/* клик по альбому открывает его, как в ленте; остальные обработчики списка альбом не трогают */
-function alb(e){return e.target.closest&&e.target.closest('#list .row[data-alb]')}
-L.addEventListener('click',function(e){var r=alb(e);if(!r)return;e.stopImmediatePropagation();e.preventDefault();var id=r.getAttribute('data-alb'),a=all().filter(function(x){return String(x.id)===id})[0];if(a&&window.estOpenAlb)estOpenAlb(a)},true);
-['pointerdown','contextmenu'].forEach(function(n){L.addEventListener(n,function(e){if(alb(e))e.stopImmediatePropagation()},true)});
-L.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&alb(e)){e.preventDefault();alb(e).click()}});
-/* обновить список при загрузке, при смене размера окна и когда добавили альбом */
-var busy=0;function re(){if(busy)return;busy=1;setTimeout(function(){busy=0;try{view()}catch(e){}},0)}
-var oa=window.albRender;window.albRender=function(){var r=oa&&oa.apply(this,arguments);if(on())re();return r};
-mq.addEventListener&&mq.addEventListener('change',re);
-if(on())re();
+var sec=document.createElement('section');sec.id='pcAlbSec';
+sec.innerHTML='<div class="gnh"><b>Новинки альбомов</b><div class="pcAlbNav"><button type="button" data-d="-1" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-d="1" aria-label="Дальше"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="hrow" id="pcAlbRow"></div>';
+L.parentNode.insertBefore(sec,L.nextSibling);
+var row=sec.querySelector('#pcAlbRow'),sig='';
+function cover(a){return a.img||(window.estAlbCover?estAlbCover(a):'')}
+function render(){
+ var show=on()&&S.tab=='all'&&!S.q&&!S.fav,al=all().slice(0,AL_MAX);
+ sec.style.display=(show&&al.length)?'block':'none';if(!show||!al.length)return;
+ var g=al.map(function(a){return a.id+'|'+a.t+'|'+a.a+'|'+(a.img||'').length}).join('~');if(g===sig&&row.children.length)return;sig=g;
+ row.innerHTML='';
+ al.forEach(function(a){var c=document.createElement('div'),v=document.createElement('div'),b=document.createElement('b'),u=document.createElement('span');
+  c.className='hc al';c.setAttribute('role','button');c.tabIndex=0;v.className='hcv';var bg=cover(a);if(bg){v.style.background=bg;v.style.backgroundSize='cover';v.style.backgroundPosition='center'}
+  b.textContent=a.t;u.textContent=a.a;c.appendChild(v);c.appendChild(b);c.appendChild(u);
+  c.addEventListener('click',function(){if(window.estOpenAlb)estOpenAlb(a)});
+  c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}});
+  row.appendChild(c)})}
+sec.querySelector('.pcAlbNav').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;row.scrollBy({left:(+b.dataset.d)*(row.clientWidth*.8),behavior:'smooth'})});
+var o=window.setList;window.setList=function(html){var r=o.call(this,html);try{render()}catch(e){}return r};
+var oa=window.albRender;window.albRender=function(){var r=oa&&oa.apply(this,arguments);try{render()}catch(e){}return r};
+mq.addEventListener&&mq.addEventListener('change',function(){try{render()}catch(e){}});
+try{render()}catch(e){}
 })();</script>
 </body></html>
