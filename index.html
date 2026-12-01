@@ -1663,6 +1663,11 @@ html body .pftabs::before{content:"";position:absolute;top:0;bottom:0;left:50%;w
 <style id="arwide">/* профиль артиста/юзера: как большой плеер и «мой профиль» — карточка на всю ширину окна (свой фон по всей ширине, ничего из-под неё не просвечивает, в т.ч. фон плеера), содержимое остаётся колонкой 430px по центру */
 html body #arc{max-width:none;margin:0;padding-left:max(16px,calc((100vw - 430px)/2 + 16px));padding-right:max(16px,calc((100vw - 430px)/2 + 16px))}
 </style>
+<style id="v670">/* v670: свои стрелки «назад» убраны там, где есть кнопка Telegram */
+#admP .ah button[data-x]{display:none!important}#admP .ah{padding-left:16px}
+#pgov .pgbk{opacity:0!important;pointer-events:none!important}
+#acc.lk .pftabs{display:none!important}
+</style>
 </head><body>
 <div class="app">
   <div class="top">
@@ -6485,11 +6490,15 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
   function navIdx(){var n=document.getElementById('nav');if(!n)return 1;
     for(var i=0;i<n.children.length;i++)if(n.children[i].classList.contains('on'))return i;return 1}
   var raf=0;
-  function upd(){raf=0;try{var cl=document.body.classList,sub=(cl.contains('accp')||cl.contains('str'))?1:0,d=(window.NAV?NAV.depth():0)-sub;if(d>0)BB.show();else BB.hide()}catch(e){}}
+  function pgOn(){var o=document.getElementById('pgov');return !!o&&o.classList.contains('on')}
+  function lkOn(){var a=document.getElementById('acc');return !!a&&a.classList.contains('lk')&&document.body.classList.contains('accp')}
+  function deep(){var cl=document.body.classList,sub=(cl.contains('accp')||cl.contains('str'))?1:0;return (window.NAV?NAV.depth():0)-sub}
+  function upd(){raf=0;try{if(deep()>0||pgOn()||lkOn())BB.show();else BB.hide()}catch(e){}}
   function sched(){if(!raf)raf=requestAnimationFrame(upd)}
   BB.onClick(function(){
-    if(window.NAV&&NAV.depth()>0)NAV.back();
-    else{var n=document.getElementById('nav');if(n&&n.children[1]&&navIdx()!==1)n.children[1].click()}
+    if(deep()>0)NAV.back();
+    else if(pgOn()){var pb=document.querySelector('#pgov .pgbk');if(pb)pb.click()}
+    else if(lkOn()){var lb=document.querySelector('#acc [data-a="tab"][data-t="me"]');if(lb)lb.click()}
     setTimeout(upd,80);setTimeout(upd,400)});
   new MutationObserver(sched).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
   window.addEventListener('load',function(){if(window.NAV)NAV.onChange=sched;sched()});sched();
