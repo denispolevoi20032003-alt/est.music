@@ -6485,7 +6485,7 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
   function navIdx(){var n=document.getElementById('nav');if(!n)return 1;
     for(var i=0;i<n.children.length;i++)if(n.children[i].classList.contains('on'))return i;return 1}
   var raf=0;
-  function upd(){raf=0;try{if((window.NAV&&NAV.depth()>0)||navIdx()!==1)BB.show();else BB.hide()}catch(e){}}
+  function upd(){raf=0;try{var cl=document.body.classList,sub=(cl.contains('accp')||cl.contains('str'))?1:0,d=(window.NAV?NAV.depth():0)-sub;if(d>0)BB.show();else BB.hide()}catch(e){}}
   function sched(){if(!raf)raf=requestAnimationFrame(upd)}
   BB.onClick(function(){
     if(window.NAV&&NAV.depth()>0)NAV.back();
