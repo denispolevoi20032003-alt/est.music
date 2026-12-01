@@ -8009,8 +8009,8 @@ var sb=document.getElementById('sortBtn');if(sb&&sb.parentNode===H)sb.insertAdja
 var pv=nav.querySelector('#lstPv'),nx=nav.querySelector('#lstNx');
 function step(){var it=L.querySelector(':scope>.it,:scope>.gr>.it,:scope>.pk,:scope>.gb');var w=it?it.getBoundingClientRect().width:L.clientWidth/3;var g=parseFloat(getComputedStyle(L).columnGap)||0;return w+g}
 function upd(){if(!on())return;var m=L.scrollWidth-L.clientWidth-2;pv.disabled=L.scrollLeft<=2;nx.disabled=L.scrollLeft>=m}
-pv.addEventListener('click',function(){L.scrollBy({left:-step(),behavior:'smooth'})});
-nx.addEventListener('click',function(){L.scrollBy({left:step(),behavior:'smooth'})});
+pv.addEventListener('click',function(){L.scrollBy({left:-step()*2,behavior:'smooth'})});
+nx.addEventListener('click',function(){L.scrollBy({left:step()*2,behavior:'smooth'})});
 L.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
 try{new MutationObserver(function(){upd()}).observe(L,{childList:true})}catch(e){}
 setTimeout(upd,300);
@@ -8159,6 +8159,8 @@ html body #rlPgH{display:none!important}
 html body #list#list .it>.row.hl,html body #list#list .it>.row.hl.air{transform:scale(1.02)!important;z-index:3;margin-left:-14px!important;margin-right:-14px!important;width:calc(100% + 28px)!important;padding-left:14px!important;padding-right:14px!important;border-radius:14px!important;box-sizing:border-box!important;background:#1c1c1f!important}
 html body #list#list .it>.row.hlc{margin-left:-14px!important;margin-right:-14px!important;width:calc(100% + 28px)!important;padding-left:14px!important;padding-right:14px!important;border-radius:14px!important;box-sizing:border-box!important;background:rgba(28,28,31,0)!important;transform:scale(1)!important;z-index:3;transition:transform .38s cubic-bezier(.22,.9,.25,1),background-color .3s ease!important}
 html body #list#list .it>.row.hlc.on{transform:scale(1.03)!important;background:rgba(28,28,31,1)!important}
+/* в колонке максимум 4 трека */
+html body #list#list{grid-template-rows:repeat(4,auto)!important}
 /* запас внутри списка, чтобы увеличенный трек не обрезался сверху и снизу */
 html body #list#list{padding-bottom:28px!important;margin-bottom:-28px}
 html body #list .it{overflow:visible!important}
@@ -8224,17 +8226,18 @@ function rowA(al){var cur=S.started?T[S.cur]:null,now=!!(cur&&cur.alb&&String(cu
  +'<div class="meta"><b>'+esc(al.t)+'</b><div class="al"><span class="ar"><span class="an">'+esc(al.a)+'</span></span><span class="du">'+plur(n)+'</span></div></div>'
  +'<span class="atg atr">Альбом</span><svg class="alx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div></div>'}
 function tm(n){var r=n.querySelector&&n.querySelector('.row[data-id]');var t=r?T[+r.dataset.id]:null;return (t&&t.at)||0}
+function all(){return (window.ALB||[]).slice().sort(function(a,b){return (b.at||0)-(a.at||0)}).concat((window.DEMOALB||[]).filter(function(d){return d&&d.tr}))}
 var o=window.setList;
 window.setList=function(html){
  try{if(on()&&S.tab=='all'&&!S.q&&!S.fav&&S.sort=='def'){
-  var al=(window.ALB||[]).filter(function(x){return x&&x.at}).sort(function(a,b){return b.at-a.at}).slice(0,AL_MAX);
+  var al=all().slice(0,AL_MAX);
   if(al.length){var t=document.createElement('template');t.innerHTML=html;var nodes=[].slice.call(t.content.childNodes).filter(function(n){return n.nodeType===1}),out=nodes.slice();
    var h=document.createElement('template');h.innerHTML='<div class="it alh"><b>Альбомы</b></div>';out.push(h.content.firstElementChild);al.forEach(function(a){var w=document.createElement('template');w.innerHTML=rowA(a);out.push(w.content.firstElementChild)});
    var d=document.createElement('div');out.forEach(function(n){d.appendChild(n)});html=d.innerHTML}}}catch(e){}
  return o.call(this,html)};
 /* клик по альбому открывает его, как в ленте; остальные обработчики списка альбом не трогают */
 function alb(e){return e.target.closest&&e.target.closest('#list .row[data-alb]')}
-L.addEventListener('click',function(e){var r=alb(e);if(!r)return;e.stopImmediatePropagation();e.preventDefault();var id=r.getAttribute('data-alb'),a=(window.ALB||[]).filter(function(x){return String(x.id)===id})[0];if(a&&window.estOpenAlb)estOpenAlb(a)},true);
+L.addEventListener('click',function(e){var r=alb(e);if(!r)return;e.stopImmediatePropagation();e.preventDefault();var id=r.getAttribute('data-alb'),a=all().filter(function(x){return String(x.id)===id})[0];if(a&&window.estOpenAlb)estOpenAlb(a)},true);
 ['pointerdown','contextmenu'].forEach(function(n){L.addEventListener(n,function(e){if(alb(e))e.stopImmediatePropagation()},true)});
 L.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&alb(e)){e.preventDefault();alb(e).click()}});
 /* обновить список при загрузке, при смене размера окна и когда добавили альбом */
