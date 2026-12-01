@@ -1674,6 +1674,17 @@ html body #arc{max-width:none;margin:0;padding-left:max(16px,calc((100vw - 430px
 .pfrow .rt{display:none!important}
 #arc .pfrxs,#arc .arpr .st{display:none!important}
 </style>
+<style id="v672">/* v672: без часов в заданиях; меню «Альбом/Сингл» не шире остальных; страница загрузки тянется до 560px, обложка растёт вместе с ней */
+#pgov .pgh{display:none!important}
+#u3ch{justify-content:center}
+#u3ch>div{max-width:430px}
+@media (min-width:431px){
+html body #sheet.sheet{max-width:min(100%,560px)!important;margin-left:auto!important;margin-right:auto!important}
+html body #sheet>div{max-width:min(100%,560px)!important}
+html body #u3 .cvp{width:calc(140px + (min(100vw,560px) - 390px)*.5)!important;height:calc(140px + (min(100vw,560px) - 390px)*.5)!important}
+html body #u3 .tcp{width:calc(116px + (min(100vw,560px) - 390px)*.5);height:calc(116px + (min(100vw,560px) - 390px)*.5)}
+}
+</style>
 </head><body>
 <div class="app">
   <div class="top">
