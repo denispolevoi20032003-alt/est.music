@@ -1685,6 +1685,13 @@ html body #u3 .cvp{width:calc(140px + (min(100vw,560px) - 390px)*.5)!important;h
 html body #u3 .tcp{width:calc(116px + (min(100vw,560px) - 390px)*.5);height:calc(116px + (min(100vw,560px) - 390px)*.5)}
 }
 </style>
+<style id="v673">/* v673: при расширении окна обложки верхнего плеера на главной растут (+0…90px) */
+html body .btl .ci{width:calc(206px + var(--cd,0px));height:calc(206px + var(--cd,0px));margin:calc(-103px - var(--cd,0px)/2) 0 0 calc(-103px - var(--cd,0px)/2)}
+html body .btl .cs2{height:calc(218px + var(--cd,0px))}
+html body .btl{height:calc(284px + var(--cd,0px))}
+html body.nolive .ctl{height:calc(384px + var(--cd,0px))!important}
+html body .ctl .cr{top:calc(246px + var(--cd,0px))}
+</style>
 </head><body>
 <div class="app">
   <div class="top">
@@ -2514,7 +2521,7 @@ window.glowFor=function(t){var key=keyOf(t);if(key===last)return;last=key;if(!t|
 })();
 
 /* v125: циклическая карусель из 6 лучших пластинок, счёт по эмоджи на треке */
-(function(){var L=$('btl'),seq=[],C=[],n=0,pos=0,vel=0,tgt=0,raf=0,last=0,drag=false,sig='',ci=0,shown=-1,Z=206,K=Math.min(Z*.76+Math.max(12,Z*.045),Math.max(Z*.58,(Math.min(innerWidth,430)/2)+.27*Z-56)),st,mt,blk=0;
+(function(){var L=$('btl'),seq=[],C=[],n=0,pos=0,vel=0,tgt=0,raf=0,last=0,drag=false,sig='',ci=0,shown=-1,Z=206,K=0,st,mt,blk=0;function zk(){var pc=window.matchMedia&&matchMedia('(min-width:431px) and (pointer:fine)').matches,cd=pc?Math.max(0,Math.min(90,(Math.min(innerWidth,860)-430)*.45)):0;document.documentElement.style.setProperty('--cd',cd.toFixed(1)+'px');Z=206+cd;K=Math.min(Z*.76+Math.max(12,Z*.045),Math.max(Z*.58,(Math.min(innerWidth,pc?860:430)/2)+.27*Z-56))}zk();addEventListener('resize',function(){zk();try{render(pos)}catch(e){}});
 L.innerHTML='<div class="cs2"></div><div class="cm2"><b></b><span></span><i class="tm"></i></div>';st=L.firstChild;mt=L.lastChild;
 function cl(v,a,b){return Math.max(a,Math.min(b,v))}
 /* v575: пока страница скрыта (другая вкладка/страница), карусель переключается мгновенно, без анимации — к возврату она уже стоит на нужном треке */
