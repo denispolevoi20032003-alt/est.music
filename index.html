@@ -3470,7 +3470,7 @@ var vs=sh(gl.VERTEX_SHADER,VS),fs=sh(gl.FRAGMENT_SHADER,FS);if(!vs||!fs)return;
 var pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
 var bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);var lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
 var uR=gl.getUniformLocation(pr,'R'),uT=gl.getUniformLocation(pr,'T'),uA=gl.getUniformLocation(pr,'A'),uB=gl.getUniformLocation(pr,'B'),uC=gl.getUniformLocation(pr,'C'),uY=gl.getUniformLocation(pr,'Y');
-var al=0,pw=0,cur=[[1,.75,.55],[1,.45,.55],[1,.92,.8]],tg=[[1,.75,.55],[1,.45,.55],[1,.92,.8]],W=0,H=0,SC=.9,bY=[0,1],raf=0,lt=0,t=0,key='',rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+var al=0,pw=0,cur=[[1,.75,.55],[1,.45,.55],[1,.92,.8]],tg=[[1,.75,.55],[1,.45,.55],[1,.92,.8]],W=0,H=0,SC=.9,em2=33,nq=0,bY=[0,1],raf=0,lt=0,t=0,key='',rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 function parse(s){var m=/rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s||'');return m?[+m[1]/255,+m[2]/255,+m[3]/255]:null}
 function boost(v){var l=(v[0]+v[1]+v[2])/3,o=v.map(function(c){return Math.max(0,Math.min(1,l+(c-l)*1.5))}),mx=Math.max(o[0],o[1],o[2]);if(mx<.62&&mx>0){var k=.62/mx;o=o.map(function(c){return Math.min(1,c*k)})}return o}
 function colors(){var g=document.querySelector('.cg');if(!g)return;var cs=getComputedStyle(g),a=parse(cs.getPropertyValue('--c1')),b=parse(cs.getPropertyValue('--c2')),c=parse(cs.getPropertyValue('--c3'));if(a&&b&&c)tg=[boost(a),boost(b),boost(c)]}
@@ -3479,7 +3479,7 @@ var gk=1;function gRaw(){var o=g0?parseFloat(g0.style.opacity):NaN;return isNaN(
 function setOp(){var v=al*gk;cv.style.opacity=v.toFixed(3);cv.style.visibility=v>.0004?'visible':'hidden'}
 function frame(now){raf=0;var vis=!document.hidden&&document.body.classList.contains('nolive'),pl=!!(window.S&&S.started&&S.play);
 if(!vis){cv.style.visibility='hidden';return}
-if(now-lt<33){raf=requestAnimationFrame(frame);return}var dt=Math.min(.1,(now-lt)/1000);lt=now;
+if(now-lt<33){raf=requestAnimationFrame(frame);return}var rd=now-lt,dt=Math.min(.1,rd/1000);lt=now;
 /* плавное включение при воспроизведении и медленное затухание (с замедлением движения) на паузе */
 pw=pl?pw+dt:0;var go=pl;al+=((go?1:0)-al)*Math.min(1,dt*(go?.6:.7));if(!go&&al<.0012)al=0;
 var ps=document.body.classList.contains('pgs'),gt=ps?0:gRaw();if(ps!==frame.pp){frame.pp=ps;gk=gt}else{gk+=(gt-gk)*Math.min(1,dt*(gt<gk?8:5));if(Math.abs(gt-gk)<.003)gk=gt}setOp();
@@ -3487,6 +3487,8 @@ if(window.__pcBusy&&al*Math.max(gk,gRaw())<.03){raf=requestAnimationFrame(frame)
 if(al===0&&!go){if(pl)raf=requestAnimationFrame(frame);return}
 t+=dt*al*(rm?0:1);
 for(var i=0;i<3;i++)for(var j=0;j<3;j++)cur[i][j]+=(tg[i][j]-cur[i][j])*Math.min(1,dt*1.2);
+/* адаптивное качество: если нити тянут кадры вниз, плавно снижаем внутреннее разрешение холста (вид на мощных устройствах не меняется) */
+if(rd<400&&al>.9&&!ps&&!document.body.classList.contains('cmv')){em2=em2*.92+rd*.08;if(++nq>45&&em2>42&&SC>.5){SC=Math.max(.5,SC-.15);nq=0;em2=33}}
 size();gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
 gl.uniform2f(uR,W,H);gl.uniform2f(uY,bY[0],bY[1]);gl.uniform1f(uT,t+20.);gl.uniform3fv(uA,cur[0]);gl.uniform3fv(uB,cur[1]);gl.uniform3fv(uC,cur[2]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
 raf=requestAnimationFrame(frame)}
